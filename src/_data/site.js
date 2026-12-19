@@ -5,7 +5,7 @@ export default {
   favicon: "/assets/IN.png",
   year: new Date().getFullYear(),
 
-  // Links in the header. `button: true` draws it as the outlined button.
+  // Links in the header. `button: true` draws the link as a button.
   nav: [
     // { label: "About", href: "/about/" },
     { label: "Contact", href: "/contact/", button: true },

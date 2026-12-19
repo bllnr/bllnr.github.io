@@ -1,7 +1,3 @@
-@import "./style_structure.css";
-@import "./style_styling.css";
-@import "./media_queries.css";
-
 /*defines box-shadow*/
 :root {
   --shadow-color: 0deg 0% 74%;

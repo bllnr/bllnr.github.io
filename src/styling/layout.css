@@ -1,0 +1,68 @@
+/*
+  Layout: a handful of classes that combine for every page arrangement.
+
+    .page       centers its content at the page's width. Put it on each <section>.
+    .stack      puts its children under each other, spaced by --gap.
+    .split      two blocks side by side, stacked on narrow screens.
+      .split--narrow-wide   text beside a wider figure (2 : 3)
+      .split--keep          stays side by side on narrow screens too
+    .half       a lone block half the page wide, full width on narrow screens
+    .card-grid  as many equal columns as fit, at least 250px each
+
+  A typical section:
+
+    <section class="page stack">
+        <div class="section-title"><h3>Title</h3></div>
+        <p class="half">Intro text</p>
+        <div class="split">
+            <div>Left</div>
+            <div>Right</div>
+        </div>
+    </section>
+*/
+
+.page {
+    width: min(100% - 2 * var(--gutter), var(--content-width));
+    margin-inline: auto;
+}
+
+.stack {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap);
+}
+
+.split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--gap);
+}
+
+/* Lets long words and wide images shrink inside a column */
+.split > * {
+    min-width: 0;
+}
+
+.split--narrow-wide {
+    grid-template-columns: 2fr 3fr;
+}
+
+.half {
+    width: calc((100% - var(--gap)) / 2);
+}
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: var(--gap);
+}
+
+@media (max-width: 1000px) {
+    .split:not(.split--keep) {
+        grid-template-columns: 1fr;
+    }
+
+    .half {
+        width: auto;
+    }
+}

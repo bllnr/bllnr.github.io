@@ -1,22 +1,11 @@
-<header class="grid-12-col">
+<header class="site-header page">
             <a href="/" id="logo-container">
                 <span id="logo">{{ site.name }}</span>
             </a>
 
-            <div id="nav-mobile">
+            <nav class="site-nav">
                 {%- for item in site.nav %}
-                <a href="{{ item.href }}" class="nav-element-mobile">
-                    <h4>{{ item.label }}</h4>
-                </a>
+                <a href="{{ item.href }}"{% if item.button %} class="button-link"{% endif %}>{{ item.label }}</a>
                 {%- endfor %}
-            </div>
-            {% for item in site.nav %}
-            <div class="nav-element-desktop" id="nav-element-{{ item.label | lower }}">
-                {%- if item.button %}
-                <a href="{{ item.href }}" class="button-link">{{ item.label }}</a>
-                {%- else %}
-                <a href="{{ item.href }}"><h4>{{ item.label }}</h4></a>
-                {%- endif %}
-            </div>
-            {%- endfor %}
+            </nav>
         </header>

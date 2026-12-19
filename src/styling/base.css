@@ -1,0 +1,115 @@
+/* Plain elements, before any class is added. */
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    background-color: var(--white);
+    font-family: var(--font-sans);
+    font-weight: 400;
+    line-height: 1.75;
+    color: var(--black);
+}
+
+main {
+    flex-grow: 1; /* keeps the footer at the bottom of short pages */
+}
+
+section {
+    padding-top: var(--section-space);
+}
+
+/* ---- Headings ---- */
+
+h1 {
+    font-size: var(--text-h1);
+    font-weight: 100;
+    font-style: italic;
+    line-height: 1.2;
+}
+
+h2 {
+    font-size: var(--text-h2);
+    font-weight: 100;
+    line-height: 1.2;
+    padding-bottom: var(--space-s);
+}
+
+h3 {
+    font-size: var(--text-h3);
+    font-weight: 500;
+    line-height: 1.5;
+    letter-spacing: -0.55px;
+}
+
+h4 {
+    font-size: var(--text-h4);
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+h5 {
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+small,
+.text_small {
+    font-size: var(--text-small);
+}
+
+/* ---- Links and buttons ---- */
+
+a {
+    text-decoration: none;
+    color: var(--pink-6);
+    font-weight: bold;
+    font-family: var(--font-mono);
+}
+
+a:visited {
+    color: var(--pink-6);
+}
+
+a:hover {
+    color: var(--black);
+    font-style: italic;
+    transform: scale(102%);
+    transition: var(--hover-transition);
+}
+
+button {
+    color: var(--white);
+    border: 0;
+    padding: var(--space-xs) var(--space-s);
+    border-radius: 24px;
+    background-color: var(--black);
+}
+
+button:hover {
+    background-color: var(--pink-6);
+    transform: scale(102%);
+    transition: var(--hover-transition);
+}
+
+/* ---- Forms ---- */
+
+input,
+textarea {
+    width: 100%;
+}
+
+@media (max-width: 1000px) {
+    p, h1, h2, h3, h4, h5, h6 {
+        overflow-wrap: anywhere;
+    }
+
+    h4 {
+        font-weight: 600;
+    }
+
+    a:hover {
+        transform: scale(99%);
+    }
+}

@@ -2,12 +2,12 @@
 title: "Portfolio"
 social_title: "Isabell Nordmark | Portfolio"
 ---
-<section id="intro-section" class="grid-12-col">
-    <div class="full-span-12-col">
+<section id="intro-section" class="page stack">
+    <div>
         <h1>Hi!</h1>
     </div>
 
-    <div class="half-span-12-col">
+    <div class="half">
         <h3>
             I'm Isabell, a software engineer and an architect with a
             passion for creating usable and thoughtful digital and
@@ -17,10 +17,7 @@ social_title: "Isabell Nordmark | Portfolio"
 </section>
 
 {# Built from every project page in src/projects/, sorted by its `order`. #}
-<section
-    id="projects"
-    class="project-grid animate__animated animate__fadeIn animate__slower"
->
+<section id="projects" class="page card-grid fade-in">
     {%- for project in collections.projects %}
     {% include "partials/project-card.njk" %}
     {%- endfor %}

@@ -1,0 +1,333 @@
+/* Named pieces of the site. Each keeps its narrow-screen rules next to it. */
+
+/* ============ Header ============ */
+
+.site-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--gap);
+    padding-top: var(--space-l);
+}
+
+#logo {
+    display: inline-block;
+    font-family: var(--font-sans);
+    font-size: var(--text-logo);
+    font-weight: 300;
+    font-style: italic;
+    line-height: 1.2;
+    white-space: nowrap;
+    color: var(--black);
+}
+
+.site-nav {
+    display: flex;
+    align-items: center;
+    gap: var(--space-m);
+}
+
+/* A link drawn as a button, such as Contact in the header */
+.button-link,
+.button-link:visited {
+    display: inline-block;
+    color: var(--white);
+    padding: var(--space-xs) var(--space-s);
+    border-radius: 24px;
+    background-color: var(--black);
+    font-family: inherit;
+    font-size: var(--text-h4);
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+.button-link:hover,
+.button-link:focus-visible {
+    color: var(--white);
+    font-style: normal;
+    background-color: var(--pink-6);
+    transform: scale(102%);
+    transition: var(--hover-transition);
+}
+
+@media (max-width: 1000px) {
+    .button-link {
+        font-weight: 600;
+    }
+}
+
+/* ============ Footer ============ */
+
+.site-footer {
+    padding-block: var(--space-l);
+    font-size: var(--text-small);
+}
+
+/* ============ Project cards (homepage) ============ */
+
+.project-boxes {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.project-boxes:hover,
+.project-boxes:focus {
+    transform: scale(101%);
+    transition: var(--hover-transition);
+}
+
+.project-image {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+/* A logo or drawing shown whole inside the box, not cropped to fill it */
+.project-image-contain {
+    object-fit: contain;
+    padding: var(--space-m);
+}
+
+.project-title {
+    flex-grow: 1;
+    padding: var(--space-s);
+    color: var(--black);
+}
+
+@media (max-width: 1000px) {
+    .project-boxes {
+        padding-bottom: var(--space-s);
+    }
+}
+
+/* Fades a block in when the page loads */
+@keyframes fade-in {
+    from {
+        opacity: 0;
+    }
+}
+
+.fade-in {
+    animation: fade-in 3s both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .fade-in {
+        animation: none;
+    }
+}
+
+/* ============ Project pages: text ============ */
+
+/* The heading that opens each section, with a rule under it */
+.section-title h3 {
+    font-size: 32px;
+    font-weight: 300;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-bottom: 1px solid var(--black);
+    padding-bottom: 12px;
+    margin-bottom: var(--space-m);
+}
+
+/* A heading within a section, set apart from what comes before it */
+.subsection-title {
+    padding-top: var(--space-xl);
+}
+
+/* "Personal project | Year" line under a project's title */
+.project-meta {
+    font-family: var(--font-mono);
+    color: var(--grey-6);
+    line-height: 1.6;
+}
+
+.project-logo {
+    width: 200px;
+    margin: 0 auto;
+}
+
+.highlight-text {
+    font-size: 28px;
+    line-height: 1.4;
+    color: var(--orchid-7);
+    font-weight: 600;
+}
+
+.quote {
+    font-style: italic;
+    padding-left: var(--space-s);
+    border-left: 2px solid var(--grey-3);
+}
+
+/* Extra space above a block that follows another in the same column */
+.space-above {
+    margin-top: var(--space-m);
+}
+
+/* A numbered list shown as [1], [2]... for references */
+ol.bracket-list {
+    list-style-type: none;
+    counter-reset: item;
+    padding-left: 20px;
+}
+
+ol.bracket-list li {
+    counter-increment: item;
+    margin-bottom: 5px;
+}
+
+ol.bracket-list li::before {
+    content: "[" counter(item) "] ";
+    font-weight: bold;
+    margin-right: 5px;
+}
+
+.sequence-header {
+    border-bottom: 1px solid var(--grey-3);
+    padding-bottom: var(--space-xs);
+}
+
+/* ============ Project pages: figures ============ */
+
+/* Caption under a figure */
+.fig_text {
+    font-size: var(--text-small);
+    font-weight: 700;
+}
+
+/* The pair of images at the top of a project */
+.project-image-hero {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+}
+
+/* Wide strips of drawings, kept from growing tall */
+.diagram {
+    max-height: 360px;
+    margin: 0 auto;
+}
+
+/* Panels cut from one drawing, each with its caption */
+.panel-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-m) var(--gap);
+}
+
+.panel-grid-three {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+/* Single rooms beside double rooms, drawn to the same scale */
+.panel-grid-views {
+    grid-template-columns: 2fr 3fr;
+}
+
+/* A plan under its view, in one figure */
+.panel-grid figure img + img,
+.panel-grid figure .zoomable + .zoomable {
+    margin-top: var(--space-xs);
+}
+
+.panel-grid figcaption {
+    padding-top: 6px;
+    font-size: var(--text-small);
+    line-height: 1.5;
+}
+
+.panel-grid-title {
+    padding-top: var(--space-l);
+    padding-bottom: var(--space-xs);
+}
+
+/* An interactive Sankey chart embedded from its own page */
+.interactive-sankey {
+    display: block;
+    width: 100%;
+    height: 650px;
+    min-height: 600px;
+    border: none;
+    overflow: hidden;
+}
+
+/* ============ Image viewer (scripts/image-viewer.js) ============ */
+
+/* Images that open larger when clicked */
+a.zoomable {
+    display: block;
+    cursor: zoom-in;
+}
+
+a.zoomable:hover {
+    transform: none;
+}
+
+.image-viewer {
+    margin: auto;
+    max-width: 96vw;
+    max-height: 96vh;
+    padding: var(--space-s);
+    border: none;
+    border-radius: 8px;
+    background-color: var(--white);
+    cursor: zoom-out;
+}
+
+.image-viewer::backdrop {
+    background-color: rgb(30 30 22 / 0.8);
+}
+
+.image-viewer figure {
+    margin: 0;
+}
+
+.image-viewer img {
+    max-width: calc(96vw - 32px);
+    max-height: calc(96vh - 80px);
+    margin: 0 auto;
+}
+
+.image-viewer figcaption {
+    padding-top: var(--space-xs);
+}
+
+.image-viewer-close {
+    position: absolute;
+    top: 4px;
+    right: var(--space-xs);
+    border: none;
+    background: none;
+    font-size: 28px;
+    line-height: 1;
+    color: var(--black);
+    cursor: pointer;
+}
+
+.image-viewer-close:hover {
+    background: none;
+    color: var(--pink-6);
+}
+
+/* ============ Contact form ============ */
+
+.form-input-field {
+    padding-top: var(--space-xs);
+}
+
+.form-input-field:last-of-type {
+    padding-bottom: var(--space-xs);
+}
+
+.form-button {
+    padding-top: var(--space-s);
+}
+
+/* ============ Sankey diagram list (/alz/) ============ */
+
+#alzheimer-main {
+    margin: 40px;
+}

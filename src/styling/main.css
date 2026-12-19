@@ -1,0 +1,20 @@
+/*
+  The site's one stylesheet entry point. Each file goes in a cascade layer;
+  later layers win over earlier ones whatever their selectors, so a component
+  never has to fight the base styles and specificity rarely matters.
+
+    reset       browser defaults evened out
+    tokens      colors, spacing, type sizes: change the look here
+    base        plain elements: body, headings, links, buttons
+    layout      page width and how blocks sit next to each other
+    components  named pieces: header, footer, cards, figures, forms
+
+  One breakpoint is used throughout: 1000px. Below it, side-by-side blocks stack.
+*/
+@layer reset, tokens, base, layout, components;
+
+@import url("reset.css") layer(reset);
+@import url("tokens.css") layer(tokens);
+@import url("base.css") layer(base);
+@import url("layout.css") layer(layout);
+@import url("components.css") layer(components);

@@ -1,0 +1,141 @@
+/*
+  Design tokens: the values the rest of the CSS is built from.
+  To change the look of the whole site, start here.
+*/
+:root {
+    /* ---- Page ---- */
+    --content-width: 1000px;   /* text and images stop growing at this width */
+    --gutter: calc(100% / 12); /* space at the sides of the page */
+    --gap: 20px;               /* space between blocks, across and down */
+    --section-space: 64px;     /* space above each section */
+
+    /* ---- Spacing scale: use these for margins and padding ---- */
+    --space-xs: 8px;
+    --space-s: 16px;
+    --space-m: 24px;
+    --space-l: 32px;
+    --space-xl: 48px;
+    --space-2xl: 64px;
+
+    /* ---- Type ---- */
+    --font-sans: "Inter", sans-serif;
+    --font-mono: "space mono", monospace;
+
+    /* Headings grow smoothly from small screens (400px) to full size at 1000px */
+    --text-h1: clamp(42px, 22px + 5vw, 72px);
+    --text-h2: clamp(36px, 32px + 1vw, 42px);
+    --text-h3: clamp(16px, 10.67px + 1.333vw, 24px);
+    --text-h4: clamp(16px, 14.67px + 0.333vw, 18px);
+    --text-logo: clamp(18px, 14px + 1vw, 24px);
+    --text-small: 12px;
+
+    /* ---- Motion ---- */
+    --hover-transition: 300ms ease-in;
+
+    /* ---- Colors ---- */
+    --white: #ffffff;
+    --black: #1e1e16;
+    --grey-0: #fdfcf7;
+    --grey-1: #faf8ea;
+    --grey-2: #f2eedc;
+    --grey-3: #dbd6c5;
+    --grey-4: #bbb7aa;
+    --grey-5: #97948a;
+    --grey-6: #79766c;
+    --grey-7: #625f54;
+    --grey-8: #4b493e;
+    --grey-9: #39382d;
+    --grey-10: #292920;
+
+    --orchid-0: #fffef6;
+    --orchid-1: #fefbd9;
+    --orchid-2: #fbf2c0;
+    --orchid-3: #ecdb86;
+    --orchid-4: #cdbb76;
+    --orchid-5: #a2945c;
+    --orchid-6: #827647;
+    --orchid-7: #6a5f34;
+    --orchid-8: #514923;
+    --orchid-9: #3c3816;
+    --orchid-10: #2b290d;
+
+    --blue-0: #f2fbff;
+    --blue-1: #def4ff;
+    --blue-2: #bce2ff;
+    --blue-3: #92c9ff;
+    --blue-4: #72aaff;
+    --blue-5: #4a87ff;
+    --blue-6: #1e64e9;
+    --blue-7: #194abd;
+    --blue-8: #123898;
+    --blue-9: #0a2a7c;
+    --blue-10: #001b65;
+
+    --green-0: #f9fef3;
+    --green-1: #ecfcd7;
+    --green-2: #cee8a9;
+    --green-3: #b0d36e;
+    --green-4: #95b849;
+    --green-5: #7c9a2c;
+    --green-6: #5f771a;
+    --green-7: #495c11;
+    --green-8: #384a04;
+    --green-9: #2a3900;
+    --green-10: #1d2a00;
+
+    --yellow-0: #fffded;
+    --yellow-1: #fff8c5;
+    --yellow-2: #fae17d;
+    --yellow-3: #eac54f;
+    --yellow-4: #d4a72c;
+    --yellow-5: #bf8700;
+    --yellow-6: #9a6700;
+    --yellow-7: #7d4e00;
+    --yellow-8: #633c01;
+    --yellow-9: #4d2d00;
+    --yellow-10: #3b2300;
+
+    --orange-0: #fffaf5;
+    --orange-1: #fff1e3;
+    --orange-2: #ffd9ae;
+    --orange-3: #ffb86d;
+    --orange-4: #f9912b;
+    --orange-5: #d97524;
+    --orange-6: #b45300;
+    --orange-7: #8e3e00;
+    --orange-8: #713100;
+    --orange-9: #582500;
+    --orange-10: #441a00;
+
+    --red-0: #fff8f6;
+    --red-1: #ffebe6;
+    --red-2: #ffcfc4;
+    --red-3: #ffac9a;
+    --red-4: #fd846d;
+    --red-5: #f45021;
+    --red-6: #c13b1b;
+    --red-7: #9d220c;
+    --red-8: #810d07;
+    --red-9: #670003;
+    --red-10: #4b0400;
+
+    --pink-0: #fff7f9;
+    --pink-1: #ffeff3;
+    --pink-2: #ffd4df;
+    --pink-3: #ffb0c3;
+    --pink-4: #ff86a4;
+    --pink-5: #ea5f85;
+    --pink-6: #c83662;
+    --pink-7: #a0254e;
+    --pink-8: #7d1e3f;
+    --pink-9: #661133;
+    --pink-10: #500327;
+}
+
+@media (max-width: 1000px) {
+    :root {
+        --gutter: 10%;
+        --gap: 16px;
+        --section-space: 32px;
+    }
+}

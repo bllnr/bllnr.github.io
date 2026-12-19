@@ -3,72 +3,73 @@ title: "Contact"
 scripts:
   - script.js
 ---
-<section id="contact-section" class="grid-24-col">
-    <h2 class="full-span-24-col">Connect</h2>
-    <div class="half-span-24-col">
-        <p>
-            You can
-            <a href="https://calendly.com/nordmarkisabell/30min"
-                >book a meeting with me</a
+<section id="contact-section" class="page stack">
+    <h2>Connect</h2>
+    <div class="split">
+        <div>
+            <p>
+                You can
+                <a href="https://calendly.com/nordmarkisabell/30min"
+                    >book a meeting with me</a
+                >
+                or reach me through the contact form.
+            </p>
+        </div>
+        <div id="contact-form">
+            <h3>Send a message</h3>
+
+            <form
+                action=""
+                method="POST"
+                id="contact-form-element"
+                class="form-example"
             >
-            or reach me through the contact form.
-        </p>
-    </div>
+                <div class="form-input-field">
+                    <label for="name">Name: </label><br />
+                    <input type="text" name="name" id="name" required />
+                </div>
 
-    <div id="contact-form" class="half-span-24-col-right">
-        <h3>Send a message</h3>
+                <div class="form-input-field">
+                    <label for="email">E-mail: </label><br />
+                    <input type="email" name="email" id="email" required />
+                </div>
 
-        <form
-            action=""
-            method="POST"
-            id="contact-form-element"
-            class="form-example"
-        >
-            <div class="form-input-field">
-                <label for="name">Name: </label><br />
-                <input type="text" name="name" id="name" required />
-            </div>
+                <div class="form-input-field">
+                    <label for="phone">Phone: </label><br />
+                    <input type="tel" name="phone" id="phone" />
+                </div>
 
-            <div class="form-input-field">
-                <label for="email">E-mail: </label><br />
-                <input type="email" name="email" id="email" required />
-            </div>
+                <div class="form-input-field">
+                    <label for="URL">Website URL: </label><br />
+                    <input type="url" name="URL" id="URL" />
+                </div>
 
-            <div class="form-input-field">
-                <label for="phone">Phone: </label><br />
-                <input type="tel" name="phone" id="phone" />
-            </div>
+                <div class="form-input-field">
+                    <label for="subject">Subject: </label><br />
+                    <input
+                        type="text"
+                        name="subject"
+                        id="subject"
+                        required
+                    />
+                </div>
 
-            <div class="form-input-field">
-                <label for="URL">Website URL: </label><br />
-                <input type="url" name="URL" id="URL" />
-            </div>
+                <div class="form-input-field">
+                    <label for="message">Message: </label><br />
+                    <textarea
+                        name="message"
+                        id="message"
+                        rows="5"
+                        required
+                    ></textarea>
+                </div>
 
-            <div class="form-input-field">
-                <label for="subject">Subject: </label><br />
-                <input
-                    type="text"
-                    name="subject"
-                    id="subject"
-                    required
-                />
-            </div>
-
-            <div class="form-input-field">
-                <label for="message">Message: </label><br />
-                <textarea
-                    name="message"
-                    id="message"
-                    rows="5"
-                    required
-                ></textarea>
-            </div>
-
-            <div class="form-button">
-                <button id="form-button" type="submit">
-                    Send message
-                </button>
-            </div>
-        </form>
+                <div class="form-button">
+                    <button id="form-button" type="submit">
+                        Send message
+                    </button>
+                </div>
+            </form>
+        </div>
     </div>
 </section>
