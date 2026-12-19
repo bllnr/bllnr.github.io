@@ -1,0 +1,46 @@
+{#
+  The shell every page shares: <head>, header and footer.
+  A page picks it with `layout: layouts/base.njk` in its front matter and can set:
+    title               shown in the browser tab as "Isabell Nordmark | <title>"
+    description         search engine and link-preview summary
+    social_title        link-preview title (defaults to "<title> | Isabell Nordmark")
+    social_description  link-preview summary (defaults to description)
+    share_image         link-preview image, e.g. /assets/workmate/workmate-share.jpg
+    share_image_width, share_image_height, share_image_alt
+    styles              extra stylesheets to load, as a list of paths
+    scripts             scripts to load at the end of the page, as a list of paths
+    footer              set to false to leave the footer out
+#}
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>{{ site.name }}{% if title %} | {{ title }}{% endif %}</title>
+        {%- include "partials/meta.njk" %}
+
+        <link rel="stylesheet" href="/styling/style_structure.css" />
+        <link rel="stylesheet" href="/styling/style_styling.css" />
+        <link rel="stylesheet" href="/styling/media_queries.css" />
+        {%- for href in styles %}
+        <link rel="stylesheet" href="{{ href }}" />
+        {%- endfor %}
+        <link
+            rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"
+        />
+        <link rel="icon" type="image/x-icon" href="{{ site.favicon }}" />
+        <script data-goatcounter="https://bllnr.goatcounter.com/count"
+                async src="//gc.zgo.at/count.js"></script>
+    </head>
+    <body>
+        {% include "partials/header.njk" %}
+
+        {{ content | safe }}
+
+        {% if footer !== false %}{% include "partials/footer.njk" %}{% endif %}
+        {%- for src in scripts %}
+        <script src="{{ src }}"></script>
+        {%- endfor %}
+    </body>
+</html>

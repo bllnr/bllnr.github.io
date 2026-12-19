@@ -1,0 +1,22 @@
+{
+  "name": "bllnr-portfolio",
+  "version": "1.0.0",
+  "description": "Isabell Nordmark portfolio site, built with Eleventy",
+  "scripts": {
+    "start": "eleventy --serve",
+    "build": "eleventy"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/bllnr/bllnr.github.io.git"
+  },
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/bllnr/bllnr.github.io/issues"
+  },
+  "homepage": "https://github.com/bllnr/bllnr.github.io#readme",
+  "devDependencies": {
+    "@11ty/eleventy": "^3.1.8"
+  },
+  "private": true
+}

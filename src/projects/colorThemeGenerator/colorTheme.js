@@ -18,7 +18,7 @@ function startup() {
     select.addEventListener("change", updateAll);
     // changes src of harmony-image on each update of dropdown
     let harmonyImage = document.querySelector("#harmony-image");
-    harmonyImage.src = "./assets/harmonies/" + harmonyMode + ".svg";
+    harmonyImage.src = "/assets/harmonies/" + harmonyMode + ".svg";
 
     // setting color input, event to change swatches on input or change color input
     colorWell = document.querySelector("#colorWell");
@@ -132,7 +132,7 @@ function updateAll(event) {
 
     // changes src of harmony-image on each update of dropdown
     let harmonyImage = document.querySelector("#harmony-image");
-    harmonyImage.src = "./assets/harmonies/" + harmonyMode + ".svg";
+    harmonyImage.src = "/assets/harmonies/" + harmonyMode + ".svg";
 
     document.querySelectorAll("#swatch").forEach(function (div, index) {
 
