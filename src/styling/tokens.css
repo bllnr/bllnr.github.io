@@ -5,6 +5,7 @@
 :root {
     /* ---- Page ---- */
     --content-width: 1000px;   /* text and images stop growing at this width */
+    --measure: 42rem;          /* longest comfortable line of running text */
     --gutter: calc(100% / 12); /* space at the sides of the page */
     --gap: 20px;               /* space between blocks, across and down */
     --section-space: 64px;     /* space above each section */

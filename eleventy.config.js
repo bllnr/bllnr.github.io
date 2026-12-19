@@ -1,7 +1,13 @@
 // Eleventy builds src/ into _site/, which is what GitHub Pages serves.
+//
 // Run `npm start` for a local preview with live reload, `npm run build` for a one-off build.
 
+import blocks from "./config/blocks.js";
+
 export default function (eleventyConfig) {
+  // Content blocks for project pages: {% section %}, {% split %}, {% figure %} and more.
+  eleventyConfig.addPlugin(blocks);
+
   // Static files are copied to the output unchanged.
   eleventyConfig.addPassthroughCopy("src/assets");
   eleventyConfig.addPassthroughCopy("src/scripts");

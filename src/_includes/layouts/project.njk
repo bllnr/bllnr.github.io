@@ -1,0 +1,67 @@
+---
+layout: layouts/base.njk
+---
+{#
+  Layout for a project page written in Markdown. Its front matter can set:
+    heading    the big title (defaults to title)
+    subtitle   the line under it
+    meta       lines in the small type under the title, such as degree, school and year
+    hero       images shown large under the title: a list of { src, alt }.
+               One image fills the width; two sit side by side as squares.
+    facts      key results in large type: a list of { value, label }
+    contents   true to show links to each section under the title
+  The page's text goes below the front matter, in {% section %} blocks.
+#}
+<section id="intro-section" class="page stack">
+    <div>
+        <h1>{{ heading or title }}</h1>
+        {%- if subtitle %}
+        <h2>{{ subtitle }}</h2>
+        {%- endif %}
+    </div>
+    {%- if meta %}
+    <div class="half">
+        <p class="project-meta">
+            {%- for line in meta %}
+            {{ line | md_inline | safe }}{% if not loop.last %}<br />{% endif %}
+            {%- endfor %}
+        </p>
+    </div>
+    {%- endif %}
+    {%- if contents %}
+    <nav class="contents" aria-label="Sections">
+        <ul>
+            {%- for link in content | section_links %}
+            <li><a href="#{{ link.id }}">{{ link.title | safe }}</a></li>
+            {%- endfor %}
+        </ul>
+    </nav>
+    {%- endif %}
+</section>
+{% if hero %}
+<section id="project-hero-media" class="page stack fade-in">
+    {%- if hero.length == 1 %}
+    <a href="{{ hero[0].src }}" class="zoomable"><img src="{{ hero[0].src }}" alt="{{ hero[0].alt }}" class="project-image-lead" /></a>
+    {%- else %}
+    <div class="split split--keep">
+        {%- for image in hero %}
+        <div>
+            <a href="{{ image.src }}" class="zoomable"><img src="{{ image.src }}" alt="{{ image.alt }}" class="project-image-hero" /></a>
+        </div>
+        {%- endfor %}
+    </div>
+    {%- endif %}
+</section>
+{% endif %}
+{% if facts %}
+<section class="page">
+    <ul class="key-facts">
+        {%- for fact in facts %}
+        <li><span class="key-fact-value">{{ fact.value }}</span> {{ fact.label | md_inline | safe }}</li>
+        {%- endfor %}
+    </ul>
+</section>
+{% endif %}
+{{ content | safe }}
+
+<script src="/scripts/image-viewer.js"></script>

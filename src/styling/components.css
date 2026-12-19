@@ -132,9 +132,87 @@
     margin-bottom: var(--space-m);
 }
 
+/* Text written in Markdown: space between paragraphs, lists and figures,
+   but none between a heading and what it introduces */
+.flow > * + * {
+    margin-top: var(--space-m);
+}
+
+.flow > :is(h3, h4, h5, h6) + * {
+    margin-top: 0;
+}
+
+/* A heading after a grid of panels, in a column of text */
+.flow > .panel-grid + h4 {
+    margin-top: var(--space-l);
+    padding-bottom: var(--space-xs);
+}
+
+/* Small print, such as a numbered list or legend, belongs to what is just above it */
+.flow > * + .text_small {
+    margin-top: 0;
+}
+
+/* Large text keeps a blank line of its own size between paragraphs */
+.highlight-text.flow > * + * {
+    margin-top: 1lh;
+}
+
 /* A heading within a section, set apart from what comes before it */
-.subsection-title {
+.subsection-title,
+section.stack > h3 {
     padding-top: var(--space-xl);
+}
+
+section.stack > h4 {
+    padding-top: var(--space-m);
+}
+
+.section-title + :is(h3, h4) {
+    padding-top: 0;
+}
+
+/* Text written straight in a section keeps to one comfortable column,
+   and a heading stays close to the text it introduces */
+section.stack > :is(p, ul, ol, h3, h4, h5, blockquote, .references) {
+    max-width: var(--measure);
+}
+
+section.stack > :is(h3, h4, h5) + :is(p, ul, ol) {
+    margin-top: calc(var(--space-xs) - var(--gap));
+}
+
+/* Links to a section land with a little room above its title */
+section[id] {
+    scroll-margin-top: var(--space-m);
+}
+
+/* Links to each section, under a project's title */
+.contents ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs) var(--space-m);
+    padding: 0;
+    list-style: none;
+}
+
+/* Key results in large type, under a project's title */
+.key-facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: var(--gap);
+    padding: var(--space-m) 0;
+    border-block: 1px solid var(--grey-3);
+    list-style: none;
+    color: var(--grey-7);
+}
+
+.key-fact-value {
+    display: block;
+    font-size: var(--text-h2);
+    font-weight: 300;
+    line-height: 1.2;
+    color: var(--orchid-7);
 }
 
 /* "Personal project | Year" line under a project's title */
@@ -150,6 +228,7 @@
 }
 
 .highlight-text {
+    font-style: italic;
     font-size: 28px;
     line-height: 1.4;
     color: var(--orchid-7);
@@ -168,18 +247,21 @@
 }
 
 /* A numbered list shown as [1], [2]... for references */
-ol.bracket-list {
+ol.bracket-list,
+.references ol {
     list-style-type: none;
     counter-reset: item;
     padding-left: 20px;
 }
 
-ol.bracket-list li {
+ol.bracket-list li,
+.references li {
     counter-increment: item;
     margin-bottom: 5px;
 }
 
-ol.bracket-list li::before {
+ol.bracket-list li::before,
+.references li::before {
     content: "[" counter(item) "] ";
     font-weight: bold;
     margin-right: 5px;
@@ -194,8 +276,25 @@ ol.bracket-list li::before {
 
 /* Caption under a figure */
 .fig_text {
-    font-size: var(--text-small);
-    font-weight: 700;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--grey-7);
+}
+
+figure > .fig_text {
+    padding-top: var(--space-xs);
+}
+
+/* The link under a picture of a chart, to the interactive chart */
+.chart-link {
+    display: block;
+    width: fit-content;
+    margin-top: var(--space-xs);
+}
+
+/* One wide image at the top of a project */
+.project-image-lead {
+    width: 100%;
 }
 
 /* The pair of images at the top of a project */
@@ -235,6 +334,7 @@ ol.bracket-list li::before {
 
 .panel-grid figcaption {
     padding-top: 6px;
+    font-weight: 400;
     font-size: var(--text-small);
     line-height: 1.5;
 }
@@ -242,6 +342,21 @@ ol.bracket-list li::before {
 .panel-grid-title {
     padding-top: var(--space-l);
     padding-bottom: var(--space-xs);
+}
+
+/* Tables of results. On phones the text shrinks so most tables fit;
+   one that still doesn't scrolls sideways by itself, not the whole page. */
+@media (max-width: 1000px) {
+    table {
+        display: block;
+        max-width: 100%;
+        overflow-x: auto;
+        font-size: 13px;
+    }
+
+    th, td {
+        padding-inline: 2px;
+    }
 }
 
 /* An interactive Sankey chart embedded from its own page */
