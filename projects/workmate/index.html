@@ -3,8 +3,23 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
     <title>Isabell Nordmark | Workmate</title>
+    <meta
+      name="description"
+      content="Workmate, a job search tool that watches careers pages, tracks applications and scores how well each job fits. A full-stack personal project by Isabell Nordmark."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Workmate | Isabell Nordmark" />
+    <meta
+      property="og:description"
+      content="A job search tool that does the legwork: it watches careers pages, tracks applications and scores how well each job fits."
+    />
+    <meta property="og:url" content="https://bllnr.github.io/projects/workmate/" />
+    <meta property="og:image" content="https://bllnr.github.io/assets/workmate/workmate-share.jpg" />
+    <meta property="og:image:width" content="1600" />
+    <meta property="og:image:height" content="1000" />
+    <meta property="og:image:alt" content="Workmate's list of tracked jobs, each with its status and match score" />
+    <meta name="twitter:card" content="summary_large_image" />
 
     <link rel="stylesheet" href="/styling/style_structure.css" />
     <link rel="stylesheet" href="/styling/style_styling.css" />
@@ -30,11 +45,7 @@
       </div>
 
       <div class="nav-element-desktop" id="nav-element-contact">
-        <a href="/contact/">
-          <button>
-            <h4>Contact</h4>
-          </button>
-        </a>
+        <a href="/contact/" class="button-link">Contact</a>
       </div>
     </header>
 
@@ -88,17 +99,17 @@
         </ul>
       </div>
       <div class="half-span-12-col-right">
-        <img src="/assets/workmate/workmate-logo-simple.svg" alt="Workmate logo" class="project-logo" />
+        <img src="/assets/workmate/workmate-logo-simple.svg" width="123" height="150" alt="Workmate logo" class="project-logo" />
       </div>
       <div class="half-span-12-col">
         <a href="/assets/workmate/list-large.webp" class="zoomable">
-          <img src="/assets/workmate/list.webp" alt="The list of tracked jobs, each with its status, match score and deadline" />
+          <img src="/assets/workmate/list.webp" width="1600" height="1000" loading="lazy" alt="The list of tracked jobs, each with its status, match score and deadline" />
         </a>
         <p class="fig_text">Figure: Tracked jobs, each with its status, match score and next date.</p>
       </div>
       <div class="half-span-12-col-right">
         <a href="/assets/workmate/list-open-large.webp" class="zoomable">
-          <img src="/assets/workmate/list-open.webp" alt="An open job with its interview, reminder, documents and pay" />
+          <img src="/assets/workmate/list-open.webp" width="1600" height="1000" loading="lazy" alt="An open job with its interview, reminder, documents and pay" />
         </a>
         <p class="fig_text">Figure: Everything about one application in one place.</p>
       </div>
@@ -110,31 +121,31 @@
       </div>
       <div class="half-span-12-col">
         <a href="/assets/workmate/postings-large.webp" class="zoomable">
-          <img src="/assets/workmate/postings.webp" alt="New postings found on watched careers pages" />
+          <img src="/assets/workmate/postings.webp" width="1600" height="1000" loading="lazy" alt="New postings found on watched careers pages" />
         </a>
         <p class="fig_text">Figure: New postings found on watched careers pages, ranked by field, level and years asked for.</p>
       </div>
       <div class="half-span-12-col-right">
         <a href="/assets/workmate/matrix-large.webp" class="zoomable">
-          <img src="/assets/workmate/matrix.webp" alt="Jobs sorted into a matrix of urgency and match" />
+          <img src="/assets/workmate/matrix.webp" width="1600" height="1000" loading="lazy" alt="Jobs sorted into a matrix of urgency and match" />
         </a>
         <p class="fig_text">Figure: The priority matrix sorts jobs by urgency and match.</p>
       </div>
       <div class="half-span-12-col">
         <a href="/assets/workmate/documents-large.webp" class="zoomable">
-          <img src="/assets/workmate/documents.webp" alt="The document editor with a CV and its preview" />
+          <img src="/assets/workmate/documents.webp" width="1600" height="1000" loading="lazy" alt="The document editor with a CV and its preview" />
         </a>
         <p class="fig_text">Figure: The document editor fills a CV from the profile, written by the user.</p>
       </div>
       <div class="half-span-12-col-right">
         <a href="/assets/workmate/statistics-large.webp" class="zoomable">
-          <img src="/assets/workmate/statistics.webp" alt="Statistics on the application pipeline and skills to develop" />
+          <img src="/assets/workmate/statistics.webp" width="1600" height="1000" loading="lazy" alt="Statistics on the application pipeline and skills to develop" />
         </a>
         <p class="fig_text">Figure: Statistics on the pipeline and the skills jobs ask for.</p>
       </div>
       <div class="half-span-12-col">
         <a href="/assets/workmate/statistics-2-large.webp" class="zoomable">
-          <img src="/assets/workmate/statistics-2.webp" alt="Weekly application activity and upcoming interviews and deadlines" />
+          <img src="/assets/workmate/statistics-2.webp" width="1600" height="1000" loading="lazy" alt="Weekly application activity and upcoming interviews and deadlines" />
         </a>
         <p class="fig_text">Figure: Activity week by week, and what is coming up.</p>
       </div>
@@ -152,8 +163,7 @@
           their own data, have full insight into which jobs they see 
           and can see how match scores are computed.
         </p>
-        <br>
-        <p>
+        <p class="margin-top-24">
           Workmate uses language models only where little creativity is needed
           and a lot of time is saved, such as reading a job posting and
           extracting its details. It never writes letters or CVs. That work is

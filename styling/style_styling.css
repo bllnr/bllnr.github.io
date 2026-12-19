@@ -197,6 +197,30 @@ button:hover {
     background-color: var(--pink-6);
 }
 
+/* A link styled as a button, such as Contact in the header */
+.button-link,
+.button-link:visited {
+    display: inline-block;
+    color: var(--white);
+    padding: 8px 16px 8px 16px;
+    border-radius: 24px;
+    background-color: var(--black);
+    font-family: inherit;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+.button-link:hover,
+.button-link:focus-visible {
+    color: var(--white);
+    font-style: normal;
+    transform: scale(102%);
+    transition: ease-in;
+    transition-duration: 300ms;
+    background-color: var(--pink-6);
+}
+
 .project-boxes:hover,
 .project-boxes:focus {
     transform: scale(101%);
