@@ -121,15 +121,12 @@
 
 /* ============ Project pages: text ============ */
 
-/* The heading that opens each section, with a rule under it */
+/* The heading that opens each section; the section's --gap spaces it from what follows */
 .section-title h3 {
     font-size: 32px;
     font-weight: 300;
     text-transform: uppercase;
     letter-spacing: 0.5px;
-    border-bottom: 1px solid var(--black);
-    padding-bottom: 12px;
-    margin-bottom: var(--space-m);
 }
 
 /* Text written in Markdown: space between paragraphs, lists and figures,
@@ -168,7 +165,8 @@ section.stack > h4 {
     padding-top: var(--space-m);
 }
 
-.section-title + :is(h3, h4) {
+/* ...but not straight under a section's title */
+section.stack > .section-title + :is(h3, h4) {
     padding-top: 0;
 }
 
@@ -222,9 +220,23 @@ section[id] {
     line-height: 1.6;
 }
 
+/* A product logo beside a project's title (front matter: logo), at the
+   title's height. The subtitle runs underneath both, from the left edge. */
+.project-heading {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    column-gap: var(--space-s);
+}
+
+.project-heading h2 {
+    grid-column: 1 / -1;
+}
+
 .project-logo {
-    width: 200px;
-    margin: 0 auto;
+    width: auto;
+    height: 1.2em;
+    font-size: var(--text-h1);
 }
 
 .highlight-text {
@@ -295,6 +307,7 @@ figure > .fig_text {
 /* One wide image at the top of a project */
 .project-image-lead {
     width: 100%;
+    height: auto;
 }
 
 /* The pair of images at the top of a project */

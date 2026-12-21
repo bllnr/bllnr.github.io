@@ -5,15 +5,21 @@ layout: layouts/base.njk
   Layout for a project page written in Markdown. Its front matter can set:
     heading    the big title (defaults to title)
     subtitle   the line under it
+    logo       a product mark shown beside the title, at its height: { src, width, height }.
+               It is decorative, since the title names the product.
     meta       lines in the small type under the title, such as degree, school and year
     hero       images shown large under the title: a list of { src, alt }.
                One image fills the width; two sit side by side as squares.
+               One item may be a video instead: { video, src (its poster), width, height, alt }.
     facts      key results in large type: a list of { value, label }
     contents   true to show links to each section under the title
   The page's text goes below the front matter, in {% section %} blocks.
 #}
 <section id="intro-section" class="page stack">
-    <div>
+    <div{% if logo %} class="project-heading"{% endif %}>
+        {%- if logo %}
+        <img src="{{ logo.src }}" alt="" width="{{ logo.width }}" height="{{ logo.height }}" class="project-logo" />
+        {%- endif %}
         <h1>{{ heading or title }}</h1>
         {%- if subtitle %}
         <h2>{{ subtitle }}</h2>
@@ -40,7 +46,9 @@ layout: layouts/base.njk
 </section>
 {% if hero %}
 <section id="project-hero-media" class="page stack fade-in">
-    {%- if hero.length == 1 %}
+    {%- if hero.length == 1 and hero[0].video %}
+    <video src="{{ hero[0].video }}" poster="{{ hero[0].src }}" width="{{ hero[0].width }}" height="{{ hero[0].height }}" class="project-image-lead" controls muted playsinline preload="metadata" aria-label="{{ hero[0].alt }}"></video>
+    {%- elif hero.length == 1 %}
     <a href="{{ hero[0].src }}" class="zoomable"><img src="{{ hero[0].src }}" alt="{{ hero[0].alt }}" class="project-image-lead" /></a>
     {%- else %}
     <div class="split split--keep">

@@ -1,0 +1,916 @@
+/*
+  Pieces used only on the Workmate page (src/projects/workmate/index.md):
+  the differentiation scales, the positioning matrix, the principle and
+  hypothesis cards, the challenge columns, the next-steps checklist and
+  the draft notes. Loaded through `styles` in that page's front matter.
+*/
+
+/* Fraunces, for the page title only. Must stay above every other rule. */
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&display=swap");
+
+/* ---- Title: the product name in Fraunces ---- */
+#intro-section h1 {
+    font-family: "Fraunces", serif;
+    font-weight: 700;
+    font-style: normal;
+}
+
+/* ---- Colour: Workmate's teal accent, #197775 (step 6), in tints and shades.
+   The page's own marks use it, and the site's accent colours (pink links,
+   olive callouts) take it on too, on this page only. The logo keeps its orange. ---- */
+:root {
+    --teal-0: #f3fbfa;
+    --teal-1: #e2f5f3;
+    --teal-2: #bfe7e3;
+    --teal-3: #8fd3cd;
+    --teal-4: #57b7b0;
+    --teal-5: #2e9893;
+    --teal-6: #197775;
+    --teal-7: #125f5d;
+    --teal-8: #0d4a49;
+    --teal-9: #093938;
+    --teal-10: #062a29;
+
+    --pink-5: var(--teal-5);
+    --pink-6: var(--teal-6);
+    --pink-7: var(--teal-7);
+    --orchid-6: var(--teal-6);
+    --orchid-7: var(--teal-7);
+}
+
+/* ---- Draft notes: places still to fill in, easy to spot and remove ---- */
+.wm-draft-note {
+    padding: var(--space-xs) var(--space-s);
+    border: 2px dashed var(--teal-4);
+    border-radius: 8px;
+    background-color: var(--teal-0);
+    color: var(--teal-8);
+    font-family: var(--font-mono);
+    font-size: var(--text-small);
+}
+
+/* ---- Differentiation scales: one track per scale, a dot per product ---- */
+.wm-scales {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-m);
+}
+
+.wm-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-s);
+    font-size: 15px;
+    color: var(--grey-8);
+}
+
+.wm-legend > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.wm-scale {
+    display: grid;
+    grid-template-columns: 9rem 1fr 9rem;
+    align-items: center;
+    gap: var(--space-s);
+}
+
+.wm-scale-end {
+    font-size: 15px;
+    color: var(--grey-7);
+}
+
+.wm-scale-end:first-child {
+    text-align: right;
+}
+
+.wm-scale-end:last-child {
+    text-align: left;
+}
+
+.wm-scale-track {
+    --pad: 14px;
+    position: relative;
+    height: 28px;
+}
+
+/* The line, with a faint tick at each of the five steps */
+.wm-scale-track::before {
+    content: "";
+    position: absolute;
+    inset: 13px var(--pad);
+    height: 2px;
+    border-radius: 2px;
+    background-color: var(--grey-3);
+}
+
+.wm-scale-track::after {
+    content: "";
+    position: absolute;
+    inset: 9px var(--pad);
+    height: 10px;
+    --tick: linear-gradient(var(--grey-3), var(--grey-3));
+    background:
+        var(--tick) 0% 0 / 2px 10px no-repeat,
+        var(--tick) 25% 0 / 2px 10px no-repeat,
+        var(--tick) 50% 0 / 2px 10px no-repeat,
+        var(--tick) 75% 0 / 2px 10px no-repeat,
+        var(--tick) 100% 0 / 2px 10px no-repeat;
+}
+
+.wm-dot {
+    --nudge: 0px;
+    position: absolute;
+    top: 3px;
+    left: calc(var(--pad) + (100% - 2 * var(--pad)) * var(--v) + var(--nudge));
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    margin-left: -11px;
+    border-radius: 50%;
+    box-shadow: 0 0 0 2px var(--white); /* a gap where dots overlap */
+    font-family: var(--font-sans);
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1;
+    cursor: default;
+}
+
+.wm-dot--linkedin {
+    background-color: var(--grey-8);
+    color: var(--white);
+}
+
+.wm-dot--indeed {
+    border: 2px solid var(--grey-6);
+    background-color: var(--white);
+    color: var(--grey-8);
+}
+
+/* Workmate is marked with its own logo, a walking briefcase, with a W on the case */
+.wm-dot--workmate {
+    z-index: 2;
+    top: -4px;
+    width: 36px;
+    height: 36px;
+    margin-left: -18px;
+    padding-bottom: 7px;
+    border-radius: 0;
+    box-shadow: none;
+    background: url("/assets/workmate/workmate-logo.svg") center / contain no-repeat;
+    /* a white edge where it overlaps another mark */
+    filter: drop-shadow(1px 0 0 var(--white)) drop-shadow(-1px 0 0 var(--white))
+        drop-shadow(0 1px 0 var(--white)) drop-shadow(0 -1px 0 var(--white));
+    color: var(--white);
+    font-size: 13px;
+}
+
+.wm-legend .wm-dot {
+    position: static;
+    flex: none;
+    margin: 0;
+}
+
+@media (max-width: 1000px) {
+    .wm-scale {
+        grid-template-columns: 1fr 1fr;
+        row-gap: 4px;
+    }
+
+    .wm-scale-track {
+        grid-column: 1 / -1;
+        grid-row: 2;
+    }
+
+    /* Above the line, each end sits at its own side */
+    .wm-scale-end:first-child {
+        text-align: left;
+    }
+
+    .wm-scale-end:last-child {
+        text-align: right;
+    }
+}
+
+/* ---- Positioning matrix: manual to automatic, platform- to user-controlled ---- */
+.wm-matrix {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    grid-template-areas:
+        ".    top    ."
+        "left plot   right"
+        ".    bottom .";
+    gap: var(--space-xs);
+    align-items: center;
+    padding: var(--space-m);
+    border-radius: 8px;
+    background-color: var(--grey-0);
+    font-size: var(--text-small);
+    color: var(--grey-7);
+}
+
+.wm-matrix-top { grid-area: top; text-align: center; }
+.wm-matrix-bottom { grid-area: bottom; text-align: center; }
+.wm-matrix-left { grid-area: left; }
+.wm-matrix-right { grid-area: right; }
+
+.wm-matrix-plot {
+    grid-area: plot;
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    min-height: 320px;
+}
+
+/* The two axes, crossing in the middle */
+.wm-matrix-plot::before,
+.wm-matrix-plot::after {
+    content: "";
+    position: absolute;
+    background-color: var(--grey-5);
+}
+
+.wm-matrix-plot::before {
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: 2px;
+    margin-top: -1px;
+}
+
+.wm-matrix-plot::after {
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    margin-left: -1px;
+}
+
+.wm-quadrant {
+    display: flex;
+    flex-wrap: wrap;
+    align-content: center;
+    justify-content: center;
+    gap: var(--space-xs);
+    padding: var(--space-m) var(--space-s);
+}
+
+.wm-chip {
+    position: relative;
+    z-index: 1;
+    padding: 6px 12px;
+    border: 1px solid var(--grey-4);
+    border-radius: 6px;
+    background-color: var(--grey-1);
+    color: var(--grey-9);
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+.wm-chip--workmate {
+    border-color: var(--teal-5);
+    background-color: var(--teal-1);
+    color: var(--teal-8);
+    font-weight: 700;
+}
+
+@media (max-width: 1000px) {
+    .wm-matrix {
+        grid-template-columns: 1fr 1fr;
+        grid-template-areas:
+            "top    top"
+            "plot   plot"
+            "bottom bottom"
+            "left   right";
+        padding: var(--space-s);
+    }
+
+    .wm-matrix-right { text-align: right; }
+
+    .wm-matrix-plot { min-height: 260px; }
+
+    .wm-quadrant { padding: var(--space-s) 4px; }
+
+    .wm-chip {
+        padding: 4px 8px;
+        font-size: 12px;
+    }
+}
+
+/* ---- Cards: design principles and hypotheses ---- */
+.wm-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: var(--gap);
+}
+
+.wm-card {
+    padding: var(--space-m);
+    border-radius: 8px;
+    background-color: var(--grey-1);
+}
+
+.wm-card > * + * {
+    margin-top: var(--space-xs);
+}
+
+.wm-card-aside {
+    color: var(--grey-7);
+    font-style: italic;
+}
+
+/* The two strongest differentiators, side by side above the matrix built from them */
+.wm-differentiators > .wm-card {
+    padding: 0;
+    background-color: transparent;
+}
+
+.wm-differentiators {
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    line-height: 1.5;
+}
+
+.wm-differentiators ul {
+    padding-left: 1.25em;
+}
+
+.wm-differentiators li + li {
+    margin-top: var(--space-xs);
+}
+
+.wm-hypothesis {
+    line-height: 1.5;
+}
+
+.wm-hypothesis em {
+    color: var(--teal-7);
+}
+
+/* ---- Target users: user groups × features, each cell the group's needs
+   that the feature meets. On narrow screens each group becomes a block,
+   with every need list labelled by its feature. ---- */
+.wm-needs {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    font-size: 14px;
+    line-height: 1.45;
+}
+
+.wm-needs caption.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+.wm-needs :is(th, td) {
+    padding: var(--space-s) var(--space-s) var(--space-s) 0;
+    text-align: left;
+    vertical-align: top;
+}
+
+.wm-needs thead th {
+    padding-top: 0;
+    padding-bottom: var(--space-xs);
+    vertical-align: bottom;
+    font-weight: 600;
+}
+
+.wm-needs thead th .wm-problem-number {
+    margin-right: 6px;
+    vertical-align: middle;
+}
+
+.wm-needs tbody th {
+    width: 16%;
+    font-weight: 600;
+}
+
+.wm-needs tbody tr {
+    border-top: 1px solid var(--grey-3);
+}
+
+.wm-needs tbody tr:last-child {
+    border-bottom: 1px solid var(--grey-3);
+}
+
+.wm-needs ul {
+    margin: 0;
+    padding-left: 1.1em;
+}
+
+.wm-needs li + li {
+    margin-top: 6px;
+}
+
+.wm-needs li::marker {
+    color: var(--teal-5);
+}
+
+@media (max-width: 700px) {
+    .wm-needs,
+    .wm-needs :is(tbody, tr, th, td) {
+        display: block;
+        width: auto;
+    }
+
+    .wm-needs thead {
+        display: none;
+    }
+
+    .wm-needs tbody tr {
+        padding: var(--space-s) 0;
+    }
+
+    .wm-needs tbody :is(th, td) {
+        padding: 0;
+    }
+
+    .wm-needs tbody th {
+        width: auto;
+        margin-bottom: var(--space-xs);
+        font-size: var(--text-h4);
+    }
+
+    .wm-needs td + td {
+        margin-top: var(--space-s);
+    }
+
+    .wm-needs td::before {
+        content: attr(data-label);
+        display: block;
+        margin-bottom: 4px;
+        color: var(--teal-7);
+        font-size: var(--text-small);
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+    }
+}
+
+/* ---- Challenges: one row each, why it's hard beside how Workmate handles it.
+   The two halves stack on narrow screens. ---- */
+.wm-challenges {
+    display: grid;
+    gap: var(--space-xl);
+    line-height: 1.5;
+}
+
+.wm-challenge {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--space-s) var(--space-l);
+}
+
+.wm-challenge h4 {
+    align-items: flex-start;
+    margin-bottom: var(--space-s);
+}
+
+.wm-challenge h4 .wm-problem-number {
+    margin-top: 2px;
+}
+
+.wm-challenge-how {
+    padding: var(--space-s);
+    border-radius: 8px;
+    background-color: var(--teal-0);
+    align-self: start;
+}
+
+.wm-challenge-kicker {
+    margin-bottom: 4px;
+    color: var(--teal-7);
+    font-size: var(--text-small);
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.wm-challenge :is(p, ul) + :is(p, ul) {
+    margin-top: var(--space-xs);
+}
+
+.wm-challenge ul {
+    padding-left: 1.25em;
+}
+
+.wm-challenge li + li {
+    margin-top: 4px;
+}
+
+/* ---- Problems and features: one number and name per problem, used
+   in the Problem list, the hypotheses and the Outcome ---- */
+.wm-problem-number {
+    display: inline-grid;
+    flex: none;
+    place-items: center;
+    width: 21px;
+    height: 21px;
+    border-radius: 50%;
+    background-color: var(--teal-6);
+    color: var(--white);
+    font-size: 11px;
+    font-weight: 600;
+    font-style: normal;
+    line-height: 1;
+    text-decoration: none;
+}
+
+a.wm-problem-number:hover,
+a.wm-problem-number:focus-visible {
+    background-color: var(--teal-8);
+}
+
+/* A problem's short name, such as FINDING */
+.wm-tag {
+    font-family: var(--font-mono);
+    font-size: var(--text-small);
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--teal-7);
+}
+
+/* A name used as a link in running text: underlined on hover, not slanted */
+a.wm-tag:hover,
+a.wm-tag:focus-visible {
+    color: var(--teal-8);
+    font-style: normal;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+/* A number and name linked from running text, kept on one line */
+.wm-tag-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    vertical-align: 2px;
+    white-space: nowrap;
+}
+
+.wm-tag-link .wm-problem-number {
+    font-family: var(--font-sans);
+    letter-spacing: 0;
+}
+
+/* Number and name side by side */
+.wm-label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* The Problem list: each pain point with its number, linking to its feature */
+.wm-pains {
+    list-style: none;
+    padding-left: 0;
+    max-width: var(--measure);
+}
+
+.wm-pains > li {
+    display: grid;
+    grid-template-columns: 21px 1fr;
+    column-gap: 6px;
+    align-items: start;
+    scroll-margin-top: var(--space-m);
+}
+
+.wm-pains > li + li {
+    margin-top: var(--space-s);
+}
+
+/* The name sits on the badge's line, centred on it */
+.wm-pains .wm-tag {
+    display: block;
+    line-height: 21px;
+}
+
+.wm-pains ul {
+    margin-top: 4px;
+}
+
+/* Outcome, first: the three features at a glance */
+.wm-overview {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: var(--gap);
+}
+
+.wm-overview-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+    padding: var(--space-s);
+    border-radius: 8px;
+    background-color: var(--grey-1);
+    color: inherit;
+    font-family: var(--font-sans);
+    font-weight: normal;
+    font-style: normal;
+    text-decoration: none;
+    line-height: 1.5;
+}
+
+/* Cards stay still on hover, unlike other links */
+.wm-overview-card:hover {
+    color: inherit;
+    font-style: normal;
+    transform: none;
+}
+
+.wm-overview-card:hover,
+.wm-overview-card:focus-visible {
+    background-color: var(--grey-2);
+}
+
+.wm-overview-card img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    object-position: top left;
+    border-radius: 4px;
+    margin-bottom: var(--space-xs);
+}
+
+/* Outcome, then: each problem's own block */
+.wm-feature {
+    padding-top: var(--space-l);
+    scroll-margin-top: var(--space-m);
+}
+
+.wm-feature > * + * {
+    margin-top: var(--space-s);
+}
+
+.wm-feature h4 {
+    font-size: 20px;
+}
+
+.wm-back {
+    display: inline-block;
+    font-size: var(--text-small);
+    font-family: var(--font-mono);
+    color: var(--grey-6);
+}
+
+.wm-back:hover {
+    color: var(--teal-7);
+}
+
+/* The links between a problem and its solution sit beside its name */
+.wm-feature-head,
+.wm-pain-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: var(--space-s);
+}
+
+.wm-pain-head {
+    line-height: 21px;
+}
+
+/* The problem in full, said once and kept quiet */
+.wm-feature-problem {
+    max-width: var(--measure);
+    color: var(--grey-7);
+    font-style: italic;
+}
+
+/* Pain point → what Workmate does, row by row */
+.wm-map-head,
+.wm-map > li {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-l);
+}
+
+.wm-map-head {
+    font-family: var(--font-mono);
+    font-size: var(--text-small);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--grey-6);
+}
+
+.wm-map {
+    list-style: none;
+    padding-left: 0;
+}
+
+/* A second set of headers, after a row and its picture */
+.wm-feature .wm-map + .wm-map-head {
+    margin-top: var(--space-l);
+}
+
+.wm-feature .wm-map-head + .wm-map {
+    margin-top: var(--space-xs);
+}
+
+.wm-map > li {
+    padding: var(--space-s) 0;
+    border-top: 1px solid var(--grey-3);
+    line-height: 1.5;
+}
+
+.wm-pain {
+    color: var(--grey-7);
+}
+
+/* A row's picture sits under the row, in the left column */
+.wm-map > li > figure {
+    grid-column: 1;
+    margin-top: calc(var(--space-s) - var(--space-l));
+}
+
+.wm-map > li > figure .fig_text {
+    line-height: 1.5;
+}
+
+@media (max-width: 1000px) {
+    .wm-map > li > figure {
+        grid-column: 1;
+        margin-top: var(--space-xs);
+    }
+}
+
+.wm-fix {
+    position: relative;
+}
+
+/* The arrow sits in the gap between the two columns */
+.wm-fix::before {
+    content: "→";
+    position: absolute;
+    left: calc(-1 * var(--space-l) + 6px);
+    color: var(--teal-6);
+}
+
+@media (max-width: 1000px) {
+    .wm-map-head {
+        display: none;
+    }
+
+    .wm-map-head,
+    .wm-map > li {
+        grid-template-columns: 1fr;
+        gap: var(--space-xs);
+    }
+
+    .wm-fix {
+        padding-left: 1.5em;
+    }
+
+    .wm-fix::before {
+        left: 0;
+    }
+}
+
+/* ---- Next steps: questions still to answer, as empty boxes ---- */
+.wm-checklist {
+    list-style: none;
+    padding-left: 0;
+}
+
+.wm-checklist li {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+}
+
+.wm-checklist li + li {
+    margin-top: 6px;
+}
+
+.wm-checklist li::before {
+    content: "";
+    flex: none;
+    width: 16px;
+    height: 16px;
+    border: 2px solid var(--grey-5);
+    border-radius: 4px;
+}
+
+/* Screen recording under Problem 3 */
+.wm-video video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+  background: var(--grey-1, #f4f4f4);
+}
+
+/* A list that runs the full width of the page, past the usual reading width,
+   kept as close to its heading as other lists are */
+section.stack > h4 + .wm-wide {
+    margin-top: calc(var(--space-xs) - var(--gap));
+}
+
+/* ============ Demo viewer (projects/workmate/demo-viewer.js) ============ */
+
+/* A link that opens a live demo over the page */
+a.wm-demo-link::after {
+    content: " ↗";
+}
+
+/* A picture of the demo that opens it, with its label under it */
+a.wm-demo-thumb {
+    display: block;
+    margin-top: var(--space-s);
+    font-size: var(--text-small);
+}
+
+a.wm-demo-thumb::after {
+    content: none;
+}
+
+a.wm-demo-thumb img {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-bottom: 4px;
+    border: 1px solid var(--teal-2, #cfe3e0);
+    border-radius: 6px;
+    transition: box-shadow 0.15s;
+}
+
+a.wm-demo-thumb:hover img,
+a.wm-demo-thumb:focus-visible img {
+    box-shadow: 0 2px 10px rgb(0 0 0 / 0.15);
+}
+
+a.wm-demo-thumb span::after {
+    content: " ↗";
+}
+
+.wm-demo-viewer {
+    width: min(1280px, 96vw);
+    height: 92vh;
+    max-width: 96vw;
+    max-height: 96vh;
+    margin: auto;
+    padding: 0;
+    border: none;
+    border-radius: 8px;
+    overflow: hidden;
+    background-color: var(--white);
+}
+
+.wm-demo-viewer[open] {
+    display: flex;
+    flex-direction: column;
+}
+
+.wm-demo-viewer::backdrop {
+    background-color: rgb(30 30 22 / 0.8);
+}
+
+.wm-demo-viewer-bar {
+    display: flex;
+    align-items: center;
+    gap: var(--space-s);
+    padding: var(--space-xs) var(--space-xs) var(--space-xs) var(--space-s);
+    border-bottom: 1px solid var(--grey-3);
+    font-size: 14px;
+}
+
+.wm-demo-viewer-title {
+    flex: 1;
+    font-weight: 600;
+}
+
+.wm-demo-viewer-open {
+    font-size: var(--text-small);
+}
+
+.wm-demo-viewer-close {
+    width: 32px;
+    height: 32px;
+    border: none;
+    border-radius: 50%;
+    background: none;
+    color: var(--grey-8);
+    font-size: 24px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.wm-demo-viewer-close:hover {
+    background-color: var(--grey-2);
+}
+
+.wm-demo-viewer iframe {
+    flex: 1;
+    width: 100%;
+    border: none;
+}

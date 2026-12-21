@@ -50,7 +50,7 @@ export default function blocks(eleventyConfig) {
   );
 
   // {% section "Title" %} ... {% endsection %}
-  // A section of the page, opened by a title with a rule under it.
+  // A section of the page, opened by a title.
   // Text written straight inside it is kept to a comfortable reading width.
   eleventyConfig.addPairedShortcode("section", (content, title) =>
     html(`<section class="page stack"${title ? ` id="${slug(title)}"` : ""}>
