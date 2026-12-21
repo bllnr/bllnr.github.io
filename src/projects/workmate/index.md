@@ -10,6 +10,7 @@ meta:
   - "**Prototype**"
   - "Full-stack web app | Year: 2026"
   - "Built with: Next.js, React, TypeScript, PostgreSQL, Prisma, Playwright, Vitest"
+contents: true
 hero:
   - video: /assets/workmate/demo-narrated.mp4
     src: /assets/workmate/demo-narrated-poster.webp
