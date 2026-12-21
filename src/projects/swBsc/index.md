@@ -5,7 +5,7 @@ heading: "Biologically Informed Neural Network for Alzheimer's Prediction"
 subtitle: "An explorative study based on single cell transcriptomics data"
 meta:
   - "**BSc Thesis in Software Engineering**"
-  - "Chalmers University of Technology | Year: 26"
+  - "Chalmers University of Technology | Year: 2026"
   - "Supervisor: Annikka Polster"
   - "Examiner: Anna Karlsson-Bengtsson"
 contents: true

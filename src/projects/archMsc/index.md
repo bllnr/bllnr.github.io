@@ -5,7 +5,7 @@ heading: "Revisiting the Picturesque"
 subtitle: "The Preschool Building as Garden"
 meta:
   - "**MSc Thesis in Architecture and Urban Design**"
-  - "Chalmers School of Architecture | Year: 22"
+  - "Chalmers School of Architecture | Year: 2022"
   - "Supervisor & Examiner: Daniel Norell"
 hero:
   - src: "/assets/archMsc/nordmark_isabell_image website.jpg"
