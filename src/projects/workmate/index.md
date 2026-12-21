@@ -14,7 +14,7 @@ hero:
   - video: /assets/workmate/demo-narrated.mp4
     src: /assets/workmate/demo-narrated-poster.webp
     width: 1820
-    height: 1080
+    height: 978
     alt: "Narrated screen recording with captions: tracking a job from a new posting, pasting in a job description that Workmate reads, writing a letter for it and marking it as applied"
 order: 1
 card_title: "Workmate: Job Search Assistant"
