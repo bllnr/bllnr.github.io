@@ -15,10 +15,12 @@ scripts:
                 or reach me through the contact form.
             </p>
             <p class="profile-links">
-                {%- endif %}
+                {%- if site.github %}
                 <a href="{{ site.github }}">GitHub</a>
+                {%- endif %}
                 {%- if site.linkedin %}
                 <a href="{{ site.linkedin }}">LinkedIn</a>
+                {%- endif %}
             </p>
         </div>
         <div id="contact-form">
