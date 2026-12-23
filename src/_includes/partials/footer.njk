@@ -1,3 +1,6 @@
 <footer class="site-footer page">
             <p>&#169; {{ site.year }} {{ site.name }}</p>
+            {%- if footer_note %}
+            <p>{{ footer_note }}</p>
+            {%- endif %}
         </footer>

@@ -58,7 +58,12 @@
 
 /* ============ Footer ============ */
 
+/* A page's own note, if it has one, goes at the right */
 .site-footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-xs) var(--space-l);
     padding-block: var(--space-l);
     font-size: var(--text-small);
 }

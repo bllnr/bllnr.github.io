@@ -86,7 +86,7 @@ Everything stacks into one column below 1000px wide. Add `split--keep` to keep a
    ```
 3. Write the page below it in Markdown, using the blocks in the next part.
 
-The homepage card appears automatically. To leave the shared layout out entirely (like `projects/robust/`), set `layout: false` and write a whole HTML page.
+The homepage card appears automatically. For a page with its own hero (like `projects/robust/`), set `layout: layouts/base.njk`, which keeps only the header and footer. To leave the shared layout out entirely, set `layout: false` and write a whole HTML page.
 
 ## Writing a project page
 

@@ -1,5 +1,6 @@
 const spaceId = "isanor/robust";
 const statusUrl = `https://huggingface.co/api/spaces/${spaceId}`;
+const spaceUrl = "https://isanor-robust.hf.space";
 
 const ServerStates = Object.freeze({
     RUNNING_APP_STARTING: "RUNNING_APP_STARTING",
@@ -63,92 +64,49 @@ function setInactiveTab(id) {
     document.getElementById(id).classList.remove(...activeTabClasses);
 }
 
-export async function initInlineDemo() {
-    const demoButtons = document.querySelectorAll(".demo-launch-btn");
-    const container = document.getElementById("inline-demo-container");
-
-    let stage = await pingSpace();
-
-    if (stage === "RUNNING") {
-        state.serverState = ServerStates.RUNNING;
-    } else {
-        state.serverState = ServerStates.RUNNING_APP_STARTING;
-        // Start the continuous loop if it's sleeping/building
-        startPollingSpace();
+// Starts the demo inside demoPopup.html, which is embedded in the project page.
+export async function initDemo() {
+    // Keep the frame as tall as the demo, so the form never scrolls inside it
+    const frame = window.frameElement;
+    if (frame) {
+        const demo = document.getElementById("demo");
+        const fitFrame = () => {
+            const borders = frame.offsetHeight - frame.clientHeight;
+            frame.style.height = `${demo.offsetHeight + borders}px`;
+        };
+        new ResizeObserver(fitFrame).observe(demo);
+        // Browsers hold back the resize observer while the frame is off screen,
+        // so also fit it when the form or Tailwind's styles are inserted
+        new MutationObserver(fitFrame).observe(document.documentElement, {
+            childList: true,
+            subtree: true,
+            characterData: true,
+        });
     }
 
-    if (!container) return;
+    document
+        .getElementById("tabTriggerInitial")
+        .addEventListener("click", insertInitial);
+    document
+        .getElementById("tabTriggerContinued")
+        .addEventListener("click", insertContinued);
 
-    demoButtons.forEach((button) => {
-        button.addEventListener("click", async (e) => {
-            e.preventDefault();
+    insertInitial();
 
-            try {
-                const response = await fetch("./demo/demoPopup.html");
-                if (!response.ok) throw new Error("Could not load demo");
-
-                const rawHtml = await response.text();
-
-                // Extract only what's inside the body tags
-                const bodyContent = rawHtml.match(
-                    /<body[^>]*>([\s\S]*)<\/body>/i,
-                );
-                container.innerHTML = bodyContent ? bodyContent[1] : rawHtml;
-
-                container.classList.remove("hidden");
-
-                const initialButton =
-                    document.getElementById("tabTriggerInitial");
-                const continuedButton = document.getElementById(
-                    "tabTriggerContinued",
-                );
-
-                if (closeModalBtn) {
-                    document
-                        .getElementById("closeModalBtn")
-                        .addEventListener("click", () => {
-                            console.log("Close button clicked");
-                            container.innerHTML = "";
-                            container.classList.add("hidden");
-                        });
-                }
-
-                insertInitial();
-
-                initialButton.addEventListener("click", async (e) => {
-                    e.preventDefault();
-                    console.log("Initial button clicked...");
-
-                    try {
-                        insertInitial();
-                    } catch (error) {
-                        console.error("Error embedding Initial:", error);
-                    }
-                });
-
-                continuedButton.addEventListener("click", async (e) => {
-                    e.preventDefault();
-                    console.log("Continued button clicked...");
-
-                    try {
-                        insertContinued();
-                    } catch (error) {
-                        console.error("Error embedding Continued:", error);
-                    }
-                });
-            } catch (error) {
-                console.error("Error embedding interactive demo:", error);
-            }
-        });
-    });
+    if ((await pingSpace()) === "RUNNING") {
+        state.serverState = ServerStates.RUNNING;
+        // The form may already be showing that the server is starting
+        if (document.getElementById("submitBtn")) readyToPredict();
+    } else {
+        // Keep checking while it is sleeping or building
+        startPollingSpace();
+    }
 }
 
 async function insertInitial() {
     const container = document.getElementById("main-content");
-    let ready = false;
-
     try {
-        const response = await fetch("./demo/initialTab.html");
+        const response = await fetch("./initialTab.html");
         if (!response.ok)
             throw new Error("Could not load Initial Content.html");
 
@@ -176,7 +134,7 @@ async function insertInitial() {
                 state.prediction["safetyArea"] = "";
                 state.prediction["proba"] = "";
             }
-            ready = readyToPredict(state);
+            readyToPredict();
         });
 
         // Handle Upload UI state
@@ -190,7 +148,7 @@ async function insertInitial() {
 
         // Submission handler execution
         submitBtn.addEventListener("click", () => {
-            if (!ready) {
+            if (!readyToPredict()) {
                 alert(
                     "You must answer 'What happened?' before submitting the form.",
                 );
@@ -200,7 +158,7 @@ async function insertInitial() {
             console.log("Submitted payload:", state.formData.whatHappened);
         });
 
-        ready = readyToPredict(state);
+        readyToPredict();
     } catch (error) {
         console.log(error);
     }
@@ -268,7 +226,7 @@ async function triggerPrediction(state) {
 
     try {
         const response = await fetch(
-            "https://isanor-robust.hf.space/classify",
+            `${spaceUrl}/classify`,
             {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
@@ -301,13 +259,15 @@ async function triggerPrediction(state) {
     state.prediction["proba"] = Math.round(result.confidence * 100);
 
     await insertContinued(reportContent);
+    // The submit button is at the end of the form: go back up to the prediction
+    (window.frameElement ?? document.body).scrollIntoView();
 }
 
 async function insertContinued() {
     const container = document.getElementById("main-content");
 
     try {
-        const response = await fetch("./demo/continuedTab.html");
+        const response = await fetch("./continuedTab.html");
         if (!response.ok)
             throw new Error("Could not load Continued Content.html");
 
@@ -350,6 +310,13 @@ async function insertContinued() {
 }
 
 export async function pingSpace() {
+    // Every visit sends a request to the server itself: it wakes the Space if it
+    // is asleep, and restarts the countdown to sleep if it is already running.
+    // The reply isn't needed, so don't wait for it.
+    fetch(`${spaceUrl}/health`, { mode: "no-cors", cache: "no-store" }).catch(
+        () => {},
+    );
+
     console.log("Checking Space status...");
 
     try {
@@ -357,10 +324,6 @@ export async function pingSpace() {
         let data = await response.json();
         let stage = data.runtime?.stage;
 
-        if (stage !== "RUNNING") {
-            // Trigger the wakeup by pinging the space directly
-            fetch(`https://huggingface.co/embed/${spaceId}/`).catch(() => {});
-        }
         if (stage === "RUNNING") {
             console.log("Space is running");
         }
