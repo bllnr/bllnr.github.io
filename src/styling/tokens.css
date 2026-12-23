@@ -38,17 +38,17 @@
     /* ---- Colors ---- */
     --white: #ffffff;
     --black: #1e1e16;
-    --grey-0: #fdfcf7;
-    --grey-1: #faf8ea;
-    --grey-2: #f2eedc;
-    --grey-3: #dbd6c5;
-    --grey-4: #bbb7aa;
-    --grey-5: #97948a;
-    --grey-6: #79766c;
-    --grey-7: #625f54;
-    --grey-8: #4b493e;
-    --grey-9: #39382d;
-    --grey-10: #292920;
+    --warm-neutral-0: #fdfcf7;
+    --warm-neutral-1: #faf8ea;
+    --warm-neutral-2: #f2eedc;
+    --warm-neutral-3: #dbd6c5;
+    --warm-neutral-4: #bbb7aa;
+    --warm-neutral-5: #97948a;
+    --warm-neutral-6: #79766c;
+    --warm-neutral-7: #625f54;
+    --warm-neutral-8: #4b493e;
+    --warm-neutral-9: #39382d;
+    --warm-neutral-10: #292920;
 
     --orchid-0: #fffef6;
     --orchid-1: #fefbd9;

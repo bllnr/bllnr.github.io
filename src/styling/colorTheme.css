@@ -75,7 +75,7 @@
 /*INPUTS*/
 
 select {
-  background-color: var(--grey-2);
+  background-color: var(--warm-neutral-2);
   color: var(--black);
   border: 0 solid transparent;
   padding: .4rem;
@@ -88,8 +88,8 @@ select:hover{
 
 #container-input {
   gap: 20px;
-  background-color: var(--grey-0);
-  border: 1px solid var(--grey-2);
+  background-color: var(--warm-neutral-0);
+  border: 1px solid var(--warm-neutral-2);
   border-radius: 10px;
   padding: 1rem;
   max-width: 100%;
@@ -125,11 +125,11 @@ select:hover{
 }
 
 #randomColor {
-  background-color: var(--grey-9);
+  background-color: var(--warm-neutral-9);
 }
 
 #randomColor:hover {
-  background-color: var(--grey-6);
+  background-color: var(--warm-neutral-6);
 }
 
 #container-form-elements {
@@ -191,8 +191,8 @@ select {
 
 /*CARDS AND SWATCHES*/
 #container-swatches {
-  background-color: var(--grey-0);
-  border: 1px solid var(--grey-2);
+  background-color: var(--warm-neutral-0);
+  border: 1px solid var(--warm-neutral-2);
   border-radius: 10px;
   padding: 1rem;
 }
@@ -203,9 +203,9 @@ select {
 
   border-radius: 10px;
   box-shadow: var(--shadow-elevation-low);
-  background-color: var(--grey-0);
+  background-color: var(--warm-neutral-0);
   padding-bottom: .5rem;
-  border: 1px solid var(--grey-2);
+  border: 1px solid var(--warm-neutral-2);
 }
 
 #swatch {

@@ -61,7 +61,7 @@
     flex-wrap: wrap;
     gap: var(--space-s);
     font-size: 15px;
-    color: var(--grey-8);
+    color: var(--warm-neutral-8);
 }
 
 .wm-legend > span {
@@ -79,7 +79,7 @@
 
 .wm-scale-end {
     font-size: 15px;
-    color: var(--grey-7);
+    color: var(--warm-neutral-7);
 }
 
 .wm-scale-end:first-child {
@@ -103,7 +103,7 @@
     inset: 13px var(--pad);
     height: 2px;
     border-radius: 2px;
-    background-color: var(--grey-3);
+    background-color: var(--warm-neutral-3);
 }
 
 .wm-scale-track::after {
@@ -111,7 +111,7 @@
     position: absolute;
     inset: 9px var(--pad);
     height: 10px;
-    --tick: linear-gradient(var(--grey-3), var(--grey-3));
+    --tick: linear-gradient(var(--warm-neutral-3), var(--warm-neutral-3));
     background:
         var(--tick) 0% 0 / 2px 10px no-repeat,
         var(--tick) 25% 0 / 2px 10px no-repeat,
@@ -141,14 +141,14 @@
 }
 
 .wm-dot--linkedin {
-    background-color: var(--grey-8);
+    background-color: var(--warm-neutral-8);
     color: var(--white);
 }
 
 .wm-dot--indeed {
-    border: 2px solid var(--grey-6);
+    border: 2px solid var(--warm-neutral-6);
     background-color: var(--white);
-    color: var(--grey-8);
+    color: var(--warm-neutral-8);
 }
 
 /* Workmate is marked with its own logo, a walking briefcase, with a W on the case */
@@ -208,9 +208,9 @@
     align-items: center;
     padding: var(--space-m);
     border-radius: 8px;
-    background-color: var(--grey-0);
+    background-color: var(--warm-neutral-0);
     font-size: var(--text-small);
-    color: var(--grey-7);
+    color: var(--warm-neutral-7);
 }
 
 .wm-matrix-top { grid-area: top; text-align: center; }
@@ -232,7 +232,7 @@
 .wm-matrix-plot::after {
     content: "";
     position: absolute;
-    background-color: var(--grey-5);
+    background-color: var(--warm-neutral-5);
 }
 
 .wm-matrix-plot::before {
@@ -264,10 +264,10 @@
     position: relative;
     z-index: 1;
     padding: 6px 12px;
-    border: 1px solid var(--grey-4);
+    border: 1px solid var(--warm-neutral-4);
     border-radius: 6px;
-    background-color: var(--grey-1);
-    color: var(--grey-9);
+    background-color: var(--warm-neutral-1);
+    color: var(--warm-neutral-9);
     font-size: 14px;
     white-space: nowrap;
 }
@@ -312,7 +312,7 @@
 .wm-card {
     padding: var(--space-m);
     border-radius: 8px;
-    background-color: var(--grey-1);
+    background-color: var(--warm-neutral-1);
 }
 
 .wm-card > * + * {
@@ -320,7 +320,7 @@
 }
 
 .wm-card-aside {
-    color: var(--grey-7);
+    color: var(--warm-neutral-7);
     font-style: italic;
 }
 
@@ -395,11 +395,11 @@
 }
 
 .wm-needs tbody tr {
-    border-top: 1px solid var(--grey-3);
+    border-top: 1px solid var(--warm-neutral-3);
 }
 
 .wm-needs tbody tr:last-child {
-    border-bottom: 1px solid var(--grey-3);
+    border-bottom: 1px solid var(--warm-neutral-3);
 }
 
 .wm-needs ul {
@@ -612,7 +612,7 @@ a.wm-tag:focus-visible {
     gap: var(--space-xs);
     padding: var(--space-s);
     border-radius: 8px;
-    background-color: var(--grey-1);
+    background-color: var(--warm-neutral-1);
     color: inherit;
     font-family: var(--font-sans);
     font-weight: normal;
@@ -630,7 +630,7 @@ a.wm-tag:focus-visible {
 
 .wm-overview-card:hover,
 .wm-overview-card:focus-visible {
-    background-color: var(--grey-2);
+    background-color: var(--warm-neutral-2);
 }
 
 .wm-overview-card img {
@@ -660,7 +660,7 @@ a.wm-tag:focus-visible {
     display: inline-block;
     font-size: var(--text-small);
     font-family: var(--font-mono);
-    color: var(--grey-6);
+    color: var(--warm-neutral-6);
 }
 
 .wm-back:hover {
@@ -683,7 +683,7 @@ a.wm-tag:focus-visible {
 /* The problem in full, said once and kept quiet */
 .wm-feature-problem {
     max-width: var(--measure);
-    color: var(--grey-7);
+    color: var(--warm-neutral-7);
     font-style: italic;
 }
 
@@ -700,7 +700,7 @@ a.wm-tag:focus-visible {
     font-size: var(--text-small);
     text-transform: uppercase;
     letter-spacing: 1px;
-    color: var(--grey-6);
+    color: var(--warm-neutral-6);
 }
 
 .wm-map {
@@ -719,12 +719,12 @@ a.wm-tag:focus-visible {
 
 .wm-map > li {
     padding: var(--space-s) 0;
-    border-top: 1px solid var(--grey-3);
+    border-top: 1px solid var(--warm-neutral-3);
     line-height: 1.5;
 }
 
 .wm-pain {
-    color: var(--grey-7);
+    color: var(--warm-neutral-7);
 }
 
 /* A row's picture sits under the row, in the left column */
@@ -797,7 +797,7 @@ a.wm-tag:focus-visible {
     flex: none;
     width: 16px;
     height: 16px;
-    border: 2px solid var(--grey-5);
+    border: 2px solid var(--warm-neutral-5);
     border-radius: 4px;
 }
 
@@ -807,7 +807,7 @@ a.wm-tag:focus-visible {
   width: 100%;
   height: auto;
   border-radius: 4px;
-  background: var(--grey-1, #f4f4f4);
+  background: var(--warm-neutral-1, #f4f4f4);
 }
 
 /* A list that runs the full width of the page, past the usual reading width,
@@ -880,7 +880,7 @@ a.wm-demo-thumb span::after {
     align-items: center;
     gap: var(--space-s);
     padding: var(--space-xs) var(--space-xs) var(--space-xs) var(--space-s);
-    border-bottom: 1px solid var(--grey-3);
+    border-bottom: 1px solid var(--warm-neutral-3);
     font-size: 14px;
 }
 
@@ -899,14 +899,14 @@ a.wm-demo-thumb span::after {
     border: none;
     border-radius: 50%;
     background: none;
-    color: var(--grey-8);
+    color: var(--warm-neutral-8);
     font-size: 24px;
     line-height: 1;
     cursor: pointer;
 }
 
 .wm-demo-viewer-close:hover {
-    background-color: var(--grey-2);
+    background-color: var(--warm-neutral-2);
 }
 
 .wm-demo-viewer iframe {

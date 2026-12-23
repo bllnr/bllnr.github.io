@@ -118,7 +118,7 @@
 .project-picture {
     overflow: hidden;
     border-radius: 10px;
-    background-color: var(--grey-1);
+    background-color: var(--warm-neutral-1);
 }
 
 .project-image {
@@ -154,7 +154,7 @@
     font-family: var(--font-mono);
     font-size: var(--text-small);
     line-height: 1.5;
-    color: var(--grey-7);
+    color: var(--warm-neutral-7);
 }
 
 /* The one project shown across the full width, with its text beside the picture */
@@ -166,11 +166,11 @@
     gap: var(--space-l);
     padding: var(--space-l);
     border-radius: 10px;
-    background-color: var(--grey-1);
+    background-color: var(--warm-neutral-1);
 }
 
 .project-featured .project-picture {
-    border: 1px solid var(--grey-3);
+    border: 1px solid var(--warm-neutral-3);
 }
 
 .project-featured .project-image {
@@ -292,9 +292,9 @@ section[id] {
     grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
     gap: var(--gap);
     padding: var(--space-m) 0;
-    border-block: 1px solid var(--grey-3);
+    border-block: 1px solid var(--warm-neutral-3);
     list-style: none;
-    color: var(--grey-7);
+    color: var(--warm-neutral-7);
 }
 
 .key-fact-value {
@@ -308,7 +308,7 @@ section[id] {
 /* "Personal project | Year" line under a project's title */
 .project-meta {
     font-family: var(--font-mono);
-    color: var(--grey-6);
+    color: var(--warm-neutral-6);
     line-height: 1.6;
 }
 
@@ -342,7 +342,7 @@ section[id] {
 .quote {
     font-style: italic;
     padding-left: var(--space-s);
-    border-left: 2px solid var(--grey-3);
+    border-left: 2px solid var(--warm-neutral-3);
 }
 
 /* Extra space above a block that follows another in the same column */
@@ -372,7 +372,7 @@ ol.bracket-list li::before,
 }
 
 .sequence-header {
-    border-bottom: 1px solid var(--grey-3);
+    border-bottom: 1px solid var(--warm-neutral-3);
     padding-bottom: var(--space-xs);
 }
 
@@ -382,7 +382,7 @@ ol.bracket-list li::before,
 .fig_text {
     font-size: 14px;
     line-height: 1.5;
-    color: var(--grey-7);
+    color: var(--warm-neutral-7);
 }
 
 figure > .fig_text {
