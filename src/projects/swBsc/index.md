@@ -25,6 +25,7 @@ card_summary: "Biologically informed neural network"
 card_meta: "BSc thesis · Software Engineering · 2026"
 card_image: "/assets/swBsc/sankey_no_labels.png"
 card_image_tint: true
+card_color: "blue-1"
 ---
 
 {% section "Project Idea" %}

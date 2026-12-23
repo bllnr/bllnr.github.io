@@ -1,7 +1,8 @@
 {#- One project on the homepage. Expects `project`, an item from collections.projects.
-    With `card_featured: true` it is drawn wide, with its text beside the picture. -#}
+    With `card_featured: true` it is drawn wide, with its text beside the picture.
+    `card_color` names a color from tokens.css to put behind it, such as "blue-1". -#}
 {%- set card = project.data %}
-<a href="{{ project.url }}" class="project-boxes{% if card.card_featured %} project-featured{% endif %}">
+<a href="{{ project.url }}" class="project-boxes{% if card.card_featured %} project-featured{% endif %}"{% if card.card_color %} style="--card-color: var(--{{ card.card_color }})"{% endif %}>
     <div class="project-picture">
         <img
             src="{{ card.card_image }}"

@@ -118,7 +118,7 @@
 .project-picture {
     overflow: hidden;
     border-radius: 10px;
-    background-color: var(--warm-neutral-1);
+    background-color: var(--card-color, var(--warm-neutral-1)); /* card_color in the project's front matter */
 }
 
 .project-image {
@@ -166,7 +166,7 @@
     gap: var(--space-l);
     padding: var(--space-l);
     border-radius: 10px;
-    background-color: var(--warm-neutral-1);
+    background-color: var(--card-color, var(--warm-neutral-1));
 }
 
 .project-featured .project-picture {

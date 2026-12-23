@@ -77,6 +77,7 @@ Everything stacks into one column below 1000px wide. Add `split--keep` to keep a
    # card_featured: true               # show it wide, above the groups
    card_image: /assets/my-project/cover.png
    # card_image_contain: true          # fit the image instead of cropping it
+   # card_color: "blue-1"              # color behind the card, any name from tokens.css
    # card_image_tint: true             # for a drawing on a white background
    # description: "..."                # search engines and link previews
    # share_image: /assets/my-project/share.jpg
