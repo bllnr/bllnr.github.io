@@ -1,0 +1,213 @@
+/*
+  Styles for the color theme generator. Everything is inside .ctg, so nothing
+  else on the page is affected.
+
+  Colors, type and spacing follow the surrounding site where it defines these
+  variables; the second value is used where it does not.
+*/
+.ctg {
+  --ctg-text: var(--black, #1e1e16);
+  --ctg-surface: var(--warm-neutral-0, #fdfcf7);
+  --ctg-border: var(--warm-neutral-2, #f2eedc);
+  --ctg-button: var(--warm-neutral-9, #39382d);
+  --ctg-button-hover: var(--warm-neutral-6, #79766c);
+  --ctg-button-text: var(--white, #ffffff);
+  --ctg-shadow: 0.3px 0.5px 0.5px hsl(0deg 0% 74% / 0.36),
+    0.3px 0.7px 0.7px -2px hsl(0deg 0% 74% / 0.27),
+    0.8px 1.7px 1.7px -3.9px hsl(0deg 0% 74% / 0.18);
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap, 20px);
+  font-family: var(--font-sans, "Inter", sans-serif);
+  line-height: 1.75;
+  color: var(--ctg-text);
+}
+
+.ctg,
+.ctg * {
+  box-sizing: border-box;
+}
+
+.ctg :is(input, button, select) {
+  margin: 0;
+  font: inherit;
+}
+
+/*CONTROLS*/
+
+.ctg-controls {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  padding: 1rem;
+  border: 1px solid var(--ctg-border);
+  border-radius: 10px;
+  background-color: var(--ctg-surface);
+}
+
+.ctg-color-form {
+  display: flex;
+  flex-direction: column;
+}
+
+.ctg #ctg-color {
+  width: 100%;
+  max-width: 120px;
+  height: 64px;
+  margin-bottom: 16px;
+  padding: 0;
+  border: 0;
+  border-radius: 20px;
+  box-shadow: var(--ctg-shadow);
+}
+
+.ctg #ctg-color:hover {
+  box-shadow: none;
+}
+
+.ctg .ctg-random {
+  padding: 8px 16px;
+  border: 0;
+  border-radius: 24px;
+  color: var(--ctg-button-text);
+  background-color: var(--ctg-button);
+}
+
+.ctg .ctg-random:hover {
+  background-color: var(--ctg-button-hover);
+  transform: scale(102%);
+  transition: 300ms ease-in;
+}
+
+.ctg-options {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-top: 1.25rem;
+}
+
+.ctg-check {
+  display: flex;
+}
+
+.ctg .ctg-check input {
+  align-self: center;
+  width: 12px;
+  height: 12px;
+  margin-right: 12px;
+}
+
+.ctg select {
+  overflow: hidden;
+  padding: .4rem;
+  border: 0;
+  border-radius: 4px;
+  color: var(--ctg-text);
+  background-color: var(--ctg-border);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.ctg select:hover {
+  transform: scale(101%);
+}
+
+.ctg-harmony {
+  display: flex;
+  justify-content: space-between;
+}
+
+.ctg-harmony-image {
+  display: block;
+  max-width: 100%;
+  max-height: 92px;
+}
+
+/*CARDS AND SWATCHES*/
+
+.ctg-swatches {
+  display: grid;
+  gap: 10px;
+  padding: 1rem;
+  border: 1px solid var(--ctg-border);
+  border-radius: 10px;
+  background-color: var(--ctg-surface);
+}
+
+/* one column for each hue */
+.ctg-swatches-2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.ctg-swatches-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.ctg-swatches-4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.ctg-card {
+  padding-bottom: .5rem;
+  border: 1px solid var(--ctg-border);
+  border-radius: 10px;
+  background-color: var(--ctg-surface);
+  box-shadow: var(--ctg-shadow);
+}
+
+.ctg-swatch {
+  height: 100px;
+  border-radius: 10px 10px 0 0;
+}
+
+.ctg .ctg-hex,
+.ctg .ctg-hsl {
+  margin: 0;
+  padding: 0 .75rem;
+  overflow-wrap: anywhere;
+}
+
+.ctg .ctg-hex {
+  font-size: var(--text-h3, clamp(16px, 10.67px + 1.333vw, 24px));
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: -0.55px;
+}
+
+/*NARROW SCREENS*/
+
+@media (max-width: 900px) {
+  .ctg-controls {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .ctg-options {
+    padding-top: 0;
+  }
+
+  .ctg-harmony {
+    flex-flow: column wrap;
+    align-content: start;
+  }
+
+  .ctg-harmony-image {
+    align-self: start;
+  }
+
+  .ctg-swatches-3 {
+    grid-template-columns: 1fr;
+  }
+
+  .ctg-swatches-4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 475px) {
+  .ctg-swatches-2,
+  .ctg-swatches-4 {
+    grid-template-columns: 1fr;
+  }
+}

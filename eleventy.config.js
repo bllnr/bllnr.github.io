@@ -14,6 +14,7 @@ export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy("src/styling");
   eleventyConfig.addPassthroughCopy("src/contact/*.js");
   eleventyConfig.addPassthroughCopy("src/projects/**/*.js");
+  eleventyConfig.addPassthroughCopy("src/projects/colorThemeGenerator/generator");
 
   // Self-contained pages that are copied as-is, not run through the layout.
   eleventyConfig.addPassthroughCopy("src/alz/sankey");

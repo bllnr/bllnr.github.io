@@ -6,10 +6,10 @@ card_summary: "A tool for finding colors to use together"
 card_meta: "Hobby project · 2022"
 card_image: "/assets/colorThemeGenerator/icon2.png"
 styles:
-  - /styling/colorTheme.css
+  - generator/colorTheme.css
 scripts:
   - https://cdnjs.cloudflare.com/ajax/libs/chroma-js/2.3.0/chroma.min.js
-  - colorTheme.js
+  - generator/colorTheme.js
 ---
 <section id="project-info" class="page stack">
     <h1>Color Theme Generator</h1>
@@ -24,83 +24,6 @@ scripts:
     </div>
 </section>
 
-<section id="container-main" class="page stack">
-    <div id="container-input" class="grid-2-col">
-        <div id="colorInputs" class="span-1">
-            <form id="container-colorWell">
-                <label for="colorWell">Change base color</label><br />
-                <input type="color" id="colorWell" value="#a2dedd" />
-            </form>
-
-            <!--<label for="randomColor">Get random color</label>-->
-            <button id="randomColor">Random color!</button>
-        </div>
-
-        <div id="container-form-elements">
-            <form id="form-switches">
-                <div class="form-check form-switch">
-                    <input
-                        class="form-check-input"
-                        role="switch"
-                        type="checkbox"
-                        name="colorProperty"
-                        id="lightnessSwitch"
-                        value="lightness"
-                        checked
-                    />
-                    <label for="form-check-input">Vary lightness</label>
-                </div>
-
-                <div class="form-check form-switch">
-                    <input
-                        class="form-check-input"
-                        role="switch"
-                        type="checkbox"
-                        name="colorProperty"
-                        id="saturationSwitch"
-                        value="saturation"
-                        checked
-                    />
-                    <label
-                        class="form-check-label"
-                        for="saturationSwitch"
-                        >Vary saturation</label
-                    >
-                </div>
-            </form>
-
-            <div id="harmony-container">
-                <form id="form-harmony-mode">
-                    <label for="form-selectHarmonyMode"
-                        >Select Harmony Mode:</label
-                    ><br />
-                    <select
-                        class="form-selectHarmonyMode"
-                        name="harmonyMode"
-                        id="harmonyMode"
-                        aria-label="Select Harmony mode"
-                    >
-                        <option value="complementary">
-                            Complementary
-                        </option>
-                        <option value="doubleComplementary">
-                            Double Complementary
-                        </option>
-                        <option value="triadic">Triadic</option>
-                        <option value="triadicComplementary" selected>
-                            Triadic Complementary
-                        </option>
-                        <!--Split Complementary?-->
-                        <option value="tetradic">Tetradic</option>
-                        <option value="analogous">Analogous</option>
-                        <option value="neutral">Neutral</option>
-                    </select>
-                </form>
-
-                <img id="harmony-image" src="" />
-            </div>
-        </div>
-    </div>
-
-    <section id="container-swatches"></section>
+<section class="page">
+    <div id="color-theme-generator"></div>
 </section>
