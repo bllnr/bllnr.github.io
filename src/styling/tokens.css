@@ -20,13 +20,15 @@
 
     /* ---- Type ---- */
     --font-sans: "Inter", sans-serif;
-    --font-mono: "space mono", monospace;
+    --font-mono: "Space Mono", monospace;
 
     /* Headings grow smoothly from small screens (400px) to full size at 1000px */
     --text-h1: clamp(42px, 22px + 5vw, 72px);
+    --text-intro: clamp(36px, 26px + 2.4vw, 50px);
     --text-h2: clamp(36px, 32px + 1vw, 42px);
     --text-h3: clamp(16px, 10.67px + 1.333vw, 24px);
     --text-h4: clamp(16px, 14.67px + 0.333vw, 18px);
+    --text-lead: clamp(16px, 13px + 0.7vw, 20px);
     --text-logo: clamp(18px, 14px + 1vw, 24px);
     --text-small: 12px;
 

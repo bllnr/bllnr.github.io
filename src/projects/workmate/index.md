@@ -18,9 +18,11 @@ hero:
     height: 978
     alt: "Narrated screen recording with captions: tracking a job from a new posting, pasting in a job description that Workmate reads, writing a letter for it and marking it as applied"
 order: 1
-card_title: "Workmate: Job Search Assistant"
-card_image: "/assets/workmate/workmate-logo.svg"
-card_image_contain: true
+card_title: "Workmate"
+card_summary: "A job search tool that does the legwork: it watches careers pages, tracks applications and scores how well each job fits."
+card_meta: "Full-stack web app · 2026"
+card_image: "/assets/workmate/workmate-share.jpg"
+card_featured: true
 description: "Workmate, a job search tool that watches careers pages, tracks applications and scores how well each job fits. A full-stack personal project by Isabell Nordmark."
 social_description: "A job search tool that does the legwork: it watches careers pages, tracks applications and scores how well each job fits."
 share_image: /assets/workmate/workmate-share.jpg

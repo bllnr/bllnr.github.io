@@ -70,9 +70,14 @@ Everything stacks into one column below 1000px wide. Add `split--keep` to keep a
    #     label: "AUC for the model"
    # contents: true                    # links to each section under the title
    order: 7                            # position on the homepage
-   card_title: "My Project (longer title for the card)"
+   card_title: "My Project"
+   card_summary: "One line about it"
+   card_meta: "MSc thesis · 2026"      # small grey line
+   # card_group: "Architecture"        # homepage heading it goes under (default "Software")
+   # card_featured: true               # show it wide, above the groups
    card_image: /assets/my-project/cover.png
    # card_image_contain: true          # fit the image instead of cropping it
+   # card_image_tint: true             # for a drawing on a white background
    # description: "..."                # search engines and link previews
    # share_image: /assets/my-project/share.jpg
    # hidden: true                      # keep it off the homepage

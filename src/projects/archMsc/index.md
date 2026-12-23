@@ -13,7 +13,10 @@ hero:
   - src: "/assets/archMsc/north-west.png"
     alt: "[IMAGE_CHOICE: Main atmospheric interior rendering featuring the child-sized arched tunnel, high ceilings, layered spaces, and light spilling through openings]"
 order: 4
-card_title: "Revisiting the picturesque (MSc Architecture Thesis Project)"
+card_group: "Architecture"
+card_title: "Revisiting the Picturesque"
+card_summary: "The preschool building as garden"
+card_meta: "MSc thesis · Architecture · 2022"
 card_image: "/assets/archMsc/Image22_kvadrat_CMYK.png"
 ---
 

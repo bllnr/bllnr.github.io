@@ -1,24 +1,49 @@
 ---
 title: "Portfolio"
 social_title: "Isabell Nordmark | Portfolio"
+# Headings the project cards are grouped under, in this order (each project's `card_group`)
+groups:
+  - "Software"
+  - "Architecture"
 ---
-<section id="intro-section" class="page stack">
+<section id="intro-section" class="page split intro">
     <div>
-        <h1>Hi!</h1>
+        <h1 class="intro-title">Software engineer with an architect&rsquo;s eye</h1>
+        <p class="intro-text">
+            Hi, I'm Isabell. I'm trained in both software engineering and
+            architecture, with a passion for creating usable and thoughtful
+            digital and physical experiences.
+        </p>
     </div>
-
-    <div class="half">
-        <h3>
-            I'm Isabell, a software engineer and an architect with a
-            passion for creating usable and thoughtful digital and
-            physical experiences.
-        </h3>
-    </div>
+    <img
+        src="/assets/archMsc/intro.webp"
+        width="1200"
+        height="900"
+        alt="Drawing of a preschool interior with a yellow ceiling, a child-sized arched opening and windows towards the garden"
+        class="intro-image"
+    />
 </section>
 
 {# Built from every project page in src/projects/, sorted by its `order`. #}
-<section id="projects" class="page card-grid fade-in">
+<div id="projects" class="fade-in">
     {%- for project in collections.projects %}
-    {% include "partials/project-card.njk" %}
+    {%- if project.data.card_featured %}
+    <section class="page">
+        {% include "partials/project-card.njk" %}
+    </section>
+    {%- endif %}
     {%- endfor %}
-</section>
+
+    {%- for group in groups %}
+    <section class="page stack">
+        <div class="section-title"><h2>{{ group }}</h2></div>
+        <div class="card-grid">
+            {%- for project in collections.projects %}
+            {%- if project.data.card_group == group and not project.data.card_featured %}
+            {% include "partials/project-card.njk" %}
+            {%- endif %}
+            {%- endfor %}
+        </div>
+    </section>
+    {%- endfor %}
+</div>

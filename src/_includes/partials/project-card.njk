@@ -1,9 +1,22 @@
-{#- One tile in the project grid. Expects `project`, an item from collections.projects. -#}
-<a href="{{ project.url }}" class="project-boxes">
-    <img
-        src="{{ project.data.card_image }}"
-        alt=""
-        class="project-image{% if project.data.card_image_contain %} project-image-contain{% endif %}"
-    />
-    <span class="project-title">{{ project.data.card_title or project.data.title }}</span>
+{#- One project on the homepage. Expects `project`, an item from collections.projects.
+    With `card_featured: true` it is drawn wide, with its text beside the picture. -#}
+{%- set card = project.data %}
+<a href="{{ project.url }}" class="project-boxes{% if card.card_featured %} project-featured{% endif %}">
+    <div class="project-picture">
+        <img
+            src="{{ card.card_image }}"
+            alt=""
+            class="project-image{% if card.card_image_contain %} project-image-contain{% endif %}{% if card.card_image_tint %} project-image-tint{% endif %}"
+        />
+    </div>
+    <div>
+        {%- set tag = "h2" if card.card_featured else "h3" %}
+        <{{ tag }} class="project-title">{{ card.card_title or card.title }}</{{ tag }}>
+        {%- if card.card_summary %}
+        <p class="project-summary">{{ card.card_summary }}</p>
+        {%- endif %}
+        {%- if card.card_meta %}
+        <p class="project-card-meta">{{ card.card_meta }}</p>
+        {%- endif %}
+    </div>
 </a>

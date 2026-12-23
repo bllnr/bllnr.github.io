@@ -20,8 +20,11 @@ facts:
   - value: "2.3M"
     label: "cells from 427 study subjects used for training and testing"
 order: 2
-card_title: "Biologically Informed Neural Network for Alzheimer's Prediction (Information Technology Bsc Thesis Project)"
+card_title: "Alzheimer's Prediction"
+card_summary: "Biologically informed neural network"
+card_meta: "BSc thesis · Software Engineering · 2026"
 card_image: "/assets/swBsc/sankey_no_labels.png"
+card_image_tint: true
 ---
 
 {% section "Project Idea" %}
