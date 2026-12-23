@@ -95,6 +95,15 @@
     border-radius: 10px;
 }
 
+/* ============ Profile links (homepage and contact page) ============ */
+
+.profile-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs) var(--space-m);
+    padding-top: var(--space-m);
+}
+
 /* ============ Project cards (homepage) ============ */
 
 .project-boxes,
